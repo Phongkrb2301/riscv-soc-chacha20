@@ -1,0 +1,55 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/Users/phong/OneDrive/Desktop/riscv/simulation/modelsim
+vbridge32
+DXx6 sv_std 3 std 0 22 AD7iAPLo6nTIKk<N0eo=D3
+Z1 !s110 1776327931
+!i10b 1
+!s100 4fAoX;nUi0Z:2<Y=e20O>2
+IHDKVD^lYB;SIR6ih_X53Y0
+Z2 VDg1SIo80bB@j0V0VzS_@n1
+!s105 axi_apb_sv_unit
+S1
+R0
+w1775714365
+8C:/Users/phong/OneDrive/Desktop/riscv/axi_apb.sv
+FC:/Users/phong/OneDrive/Desktop/riscv/axi_apb.sv
+L0 1279
+Z3 OV;L;10.5b;63
+r1
+!s85 0
+31
+Z4 !s108 1776327931.000000
+!s107 c?n|n?u|C:/|C:/Users/phong/OneDrive/Desktop/riscv/axi_apb.sv|
+!s90 -reportprogress|300|-sv|-work|work|C:/Users/phong/OneDrive/Desktop/riscv/axi_apb.sv|C:/|n?u|c?n|
+!i113 1
+o-sv -work work
+Z5 tCvgOpt 0
+vtb_apb_slave_chacha
+R1
+!i10b 1
+!s100 6iWm5Ekl;RhRTkckfD8@Z0
+Ic5HhR15f=PYRM:C?`P0JN1
+R2
+R0
+w1776327487
+8C:/Users/phong/OneDrive/Desktop/riscv/testbench.v
+FC:/Users/phong/OneDrive/Desktop/riscv/testbench.v
+L0 882
+R3
+r1
+!s85 0
+31
+R4
+!s107 C:/Users/phong/OneDrive/Desktop/riscv/testbench.v|
+!s90 -reportprogress|300|-work|work|C:/Users/phong/OneDrive/Desktop/riscv/testbench.v|
+!i113 1
+o-work work
+R5

@@ -1,0 +1,28 @@
+
+State Machine - |soc_riscv|chacha_core:u_chacha_core|chacha_ctrl_reg
+Name chacha_ctrl_reg.CTRL_FINALIZE chacha_ctrl_reg.CTRL_ROUNDS chacha_ctrl_reg.CTRL_INIT chacha_ctrl_reg.CTRL_IDLE chacha_ctrl_reg.CTRL_DONE 
+chacha_ctrl_reg.CTRL_IDLE 0 0 0 0 0 
+chacha_ctrl_reg.CTRL_INIT 0 0 1 1 0 
+chacha_ctrl_reg.CTRL_ROUNDS 0 1 0 1 0 
+chacha_ctrl_reg.CTRL_FINALIZE 1 0 0 1 0 
+chacha_ctrl_reg.CTRL_DONE 0 0 0 1 1 
+
+State Machine - |soc_riscv|bridge32:u_bridge|state
+Name state.READ_RESP state.READ_ACCESS state.READ_SETUP state.WRITE_RESP state.WRITE_ACCESS state.WRITE_SETUP state.WRITE_DATA state.IDLE 
+state.IDLE 0 0 0 0 0 0 0 0 
+state.WRITE_DATA 0 0 0 0 0 0 1 1 
+state.WRITE_SETUP 0 0 0 0 0 1 0 1 
+state.WRITE_ACCESS 0 0 0 0 1 0 0 1 
+state.WRITE_RESP 0 0 0 1 0 0 0 1 
+state.READ_SETUP 0 0 1 0 0 0 0 1 
+state.READ_ACCESS 0 1 0 0 0 0 0 1 
+state.READ_RESP 1 0 0 0 0 0 0 1 
+
+State Machine - |soc_riscv|cpu_to_axi_bridge:u_cpu_axi|state
+Name state.R_DATA state.R_ADDR state.W_RESP state.W_DATA state.W_ADDR state.IDLE 
+state.IDLE 0 0 0 0 0 0 
+state.W_ADDR 0 0 0 0 1 1 
+state.W_DATA 0 0 0 1 0 1 
+state.W_RESP 0 0 1 0 0 1 
+state.R_ADDR 0 1 0 0 0 1 
+state.R_DATA 1 0 0 0 0 1 

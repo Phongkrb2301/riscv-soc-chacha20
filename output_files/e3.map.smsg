@@ -1,0 +1,2 @@
+Info (10281): Verilog HDL Declaration information at chacha_core.v(67): object "QR0" differs only in case from object "qr0" in the same scope File: C:/Users/phong/OneDrive/Desktop/riscv/chacha_core.v Line: 67
+Info (10281): Verilog HDL Declaration information at chacha_core.v(68): object "QR1" differs only in case from object "qr1" in the same scope File: C:/Users/phong/OneDrive/Desktop/riscv/chacha_core.v Line: 68

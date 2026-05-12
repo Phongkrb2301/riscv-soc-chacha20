@@ -1,0 +1,88 @@
+ module rv32_idcu(op,func7,func3,wreg,resrc,wmem,jump,branch,aluop,alubsrc,sext);//control unit in ID stage
+ input [6:0]op,func7; //op and func fields ininstruction
+ input [2:0] func3;
+
+ output wreg; //register file write enable
+ output [3:0]resrc;
+ output wmem; //memory write
+ output jump;
+ output branch;
+ output [4:0]aluop; //alucontrol
+ output alubsrc; //alu input bis an immediate
+ output [5:0]sext; //sign extend
+ //instruction decode
+ wire rtype,i_add,i_sub,i_and,i_or,i_xor,i_sll,i_srl,i_sra;
+ wire itype,i_addi,i_andi,i_ori,i_xori,i_lw,i_sw,i_beq,i_bne,i_lui,i_jal,i_jalr,i_srli;
+ wire btype,ltype,stype;
+
+ and(rtype,~op[6],op[5],op[4],~op[3],~op[2],op[1],op[0]); //rformat
+ and(itype,~op[6],~op[5],op[4],~op[3],~op[2],op[1],op[0]); //iformat
+ and(ltype,~op[6],~op[5],~op[4],~op[3],~op[2],op[1],op[0]); //lformat
+ and(btype,op[6],op[5],~op[4],~op[3],~op[2],op[1],op[0]); //bformat
+ and(stype,~op[6],op[5],~op[4],~op[3],~op[2],op[1],op[0]); //sformat
+
+ and(i_add,rtype,~func3[2],~func3[1],~func3[0],~func7[6],~func7[5],~func7[4],~func7[3],~func7[2],~func7[1],~func7[0]);
+ and(i_sub,rtype,~func3[2],~func3[1],~func3[0],~func7[6],func7[5],~func7[4],~func7[3],~func7[2],~func7[1],~func7[0]);
+ and(i_sll,rtype,~func3[2],~func3[1],func3[0],~func7[6],~func7[5],~func7[4],~func7[3],~func7[2],~func7[1],~func7[0]);
+ and(i_slt,rtype,~func3[2],func3[1],~func3[0],~func7[6],~func7[5],~func7[4],~func7[3],~func7[2],~func7[1],~func7[0]);
+ and(i_sltu,rtype,~func3[2],func3[1],func3[0],~func7[6],~func7[5],~func7[4],~func7[3],~func7[2],~func7[1],~func7[0]);
+ and(i_xor,rtype,func3[2],~func3[1],~func3[0],~func7[6],~func7[5],~func7[4],~func7[3],~func7[2],~func7[1],~func7[0]);
+ and(i_srl,rtype,func3[2],~func3[1],func3[0],~func7[6],~func7[5],~func7[4],~func7[3],~func7[2],~func7[1],~func7[0]);
+ and(i_sra,rtype,func3[2],~func3[1],func3[0],~func7[6],func7[5],~func7[4],~func7[3],~func7[2],~func7[1],~func7[0]);
+ and(i_or,rtype,func3[2],func3[1],~func3[0],~func7[6],~func7[5],~func7[4],~func7[3],~func7[2],~func7[1],~func7[0]);
+ and(i_and,rtype,func3[2],func3[1],func3[0],~func7[6],~func7[5],~func7[4],~func7[3],~func7[2],~func7[1],~func7[0]);
+
+ and(i_addi,itype,~func3[2],~func3[1],~func3[0]);
+ and(i_slli,itype,~func3[2],~func3[1],func3[0]);
+ and(i_slti,itype,~func3[2],func3[1],~func3[0]);
+ and(i_sltiu,itype,~func3[2],func3[1],func3[0]);
+ and(i_xori,itype,func3[2],~func3[1],func3[0]);
+ and(i_srli,itype,func3[2],~func3[1],func3[0],~func7[6],~func7[5],~func7[4],~func7[3],~func7[2],~func7[1],~func7[0]);
+ and(i_srai,itype,func3[2],~func3[1],~func3[0],~func7[6],func7[5],~func7[4],~func7[3],~func7[2],~func7[1],~func7[0]);
+ and(i_ori,itype,func3[2],func3[1],~func3[0]);
+ and(i_andi,itype,func3[2],func3[1],func3[0]);
+
+ and(i_lw,~op[6],~op[5],~op[4],~op[3],~op[2],op[1],op[0],~func3[2],func3[1],~func3[0]);
+ and(i_sw,~op[6],op[5],~op[4],~op[3],~op[2],op[1],op[0],~func3[2],func3[1],~func3[0]);
+ and(i_beq,btype,~func3[2],~func3[1],~func3[0]);
+ and(i_bne,btype,~func3[2],~func3[1],func3[0]);
+ and(i_blt,btype,func3[2],~func3[1],~func3[0]);
+ and(i_bge,btype,func3[2],~func3[1],func3[0]);
+ and(i_bltu,btype,func3[2],func3[1],~func3[0]);
+ and(i_bgeu,btype,func3[2],func3[1],func3[0]);
+
+ and(i_lui,~op[6],op[5],op[4],~op[3],op[2],op[1],op[0]);
+ and(i_jalr,op[6],op[5],~op[4],~op[3],op[2],op[1],op[0]); //jformat
+ and(i_jal,op[6],op[5],~op[4],op[3],op[2],op[1],op[0]);
+ //instructions that users
+ wire i_rs1 =i_add|i_sub|i_and|i_or |i_xor|i_jalr |i_addi|i_andi|i_ori|i_xori |i_lw |i_sw |i_beq|i_bne;
+ //instructions that usert
+ wire i_rs2 = i_add|i_sub|i_and|i_or|i_xor|i_sll|i_srl |i_sra |i_sw|i_beq|i_bne;
+ //pipeline stall caused by data dependency with lw instruction
+  
+ //control signals
+ assign wreg = i_add|i_sub|i_sll|i_slt|i_sltu|i_xor|i_srl|i_sra|i_or|i_and|i_addi|i_slli|i_slti|i_sltiu|i_xori|i_srli|i_srai|i_ori|i_andi|i_lw|i_jal|i_jalr|i_lui;
+ assign wmem = i_sw;
+ assign alubsrc = i_addi|i_slli|i_slti|i_sltiu|i_xori|i_xori|i_srli|i_srai|i_ori|i_andi|i_sw|i_lw;
+
+ assign sext[5] = i_lui;
+ assign sext[4] = i_jalr|i_jal;
+ assign sext[3] = i_beq|i_bne|i_blt|i_bge|i_bltu|i_bgeu;
+ assign sext[2] = i_sw;
+ assign sext[1] = i_slli|i_sltiu|i_srli|i_srai;
+ assign sext[0] = i_addi|i_slti|i_xori|i_ori|i_andi|i_lw;
+
+ assign aluop[4] = stype;
+ assign aluop[3] = ltype;
+ assign aluop[2] = btype;
+ assign aluop[1] = itype;
+ assign aluop[0] = rtype;
+
+ assign jump = i_jalr|i_jal;
+ assign branch = i_beq|i_bne|i_blt|i_bge|i_bltu|i_bgeu;
+
+ assign resrc[3] = i_lui;
+ assign resrc[2] = i_jal|i_jalr;
+ assign resrc[1] = i_lw;
+ assign resrc[0] = i_add|i_sub|i_sll|i_slt|i_sltu|i_xor|i_srl|i_sra|i_or|i_and|i_addi|i_slli|i_slti|i_xori|i_srli|i_srai|i_ori|i_andi; 
+ endmodule

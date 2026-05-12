@@ -1,0 +1,76 @@
+module soc_riscv(
+    input clk, 
+    input clrn 
+);
+
+ wire [31:0] pc;
+ wire [31:0] instr;
+ wire [31:0] ealu;
+ wire [31:0] malu;
+ wire [31:0] wb_res;
+
+ wire [31:0] cpu_addr;
+ wire [31:0] cpu_wdata;
+ wire        cpu_write;
+ wire        cpu_read;
+ wire  [31:0] cpu_rdata;
+ wire         cpu_ready;
+ // AXI4-Lite Master Interface
+ wire [31:0] axi_awaddr;
+ wire        axi_awvalid;
+ wire        axi_awready;
+ wire  [31:0] axi_wdata;
+ wire  [3:0]  axi_wstrb;
+ wire         axi_wvalid;
+ wire        axi_wready;
+ wire [1:0]  axi_bresp;
+ wire        axi_bvalid;
+ wire        axi_bready;
+ wire [31:0] axi_araddr;
+ wire        axi_arvalid;
+ wire        axi_arready;
+ wire [31:0] axi_rdata;
+ wire [1:0]  axi_rresp;
+ wire        axi_rvalid;
+ wire        axi_rready;
+
+
+rv32_cpu rv32_cpu_inst_0(
+      .clk(clk),
+      .clrn(clrn),
+      .pc(pc),
+      .instD(instr),
+      .ealures(ealu),
+      .malures(malu),
+      .wb_res(wb_res)
+);
+
+cpu_to_axi_bridge cpu_to_axi_bridge_inst_0(
+      .clk(clk),
+      .reset_n(clrn),
+      .cpu_addr(cpu_addr),
+      .cpu_wdata(cpu_wdata),
+      .cpu_write(cpu_write),
+      .cpu_read(cpu_read),
+      .cpu_rdata(cpu_rdata),
+      .cpu_ready(cpu_ready),
+    // AXI4-Lite Master Interface
+      .axi_awaddr(axi_awaddr),
+      .axi_awvalid(axi_awvalid),
+      .axi_awready(axi_awready),
+      .axi_wdata(axi_wdata),
+      .axi_wstrb(axi_wstrb),
+      .axi_wvalid(axi_wvalid),
+      .axi_wready(axi_wready),
+      .axi_bresp(axi_bresp),
+      .axi_bvalid(axi_bvalid),
+      .axi_bready(axi_bready),
+      .axi_araddr(axi_araddr),
+      .axi_arvalid(axi_arvalid),
+      .axi_arready(axi_arready),
+      .axi_rdata(axi_rdata),
+      .axi_rresp(axi_rresp),
+      .axi_rvalid(axi_rvalid),
+      .axi_rready(axi_rready)
+);
+endmodule

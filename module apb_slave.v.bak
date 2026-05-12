@@ -1,0 +1,44 @@
+module apb_slave (
+    input  wire        RSTN,
+    input  wire        PCLK,
+    input  wire        PWRITE,
+    input  wire        PSEL,
+    input  wire        PENABLE,
+    input  wire [2:0]  PADDR,
+    input  wire [15:0] PWDATA,
+    output reg         PREADY,
+    output reg [15:0]  PRDATA,
+    output reg         PSLVERR
+);
+
+    // 8 locations, mỗi location 16-bit
+    reg [15:0] mem [0:7];
+    integer k;
+
+    always @(posedge PCLK or negedge RSTN) begin
+        if (!RSTN) begin
+            for (k = 0; k < 8; k = k + 1) begin
+                mem[k] <= 16'h0000;
+            end
+            PREADY  <= 1'b0;
+            PRDATA  <= 16'h0000;
+            PSLVERR <= 1'b0;
+        end else begin
+            // mặc định mỗi chu kỳ
+            PREADY  <= 1'b0;
+            PSLVERR <= 1'b0;
+
+            // APB access phase hợp lệ
+            if (PSEL && PENABLE) begin
+                PREADY <= 1'b1;
+
+                if (PWRITE) begin
+                    mem[PADDR] <= PWDATA;
+                end else begin
+                    PRDATA <= mem[PADDR];
+                end
+            end
+        end
+    end
+
+endmodule
