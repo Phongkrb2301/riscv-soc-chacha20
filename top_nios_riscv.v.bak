@@ -1,0 +1,110 @@
+module top_nios_riscv (
+    input  wire        CLOCK_50,
+    input  wire [3:0]  KEY,
+    output wire [9:0]  LEDR
+);
+
+    //========================================================
+    // Nios II -> RISC-V instruction memory loader signals
+    //========================================================
+    wire [5:0]  imem_loader_addr;
+    wire [31:0] imem_loader_wdata;
+    wire        imem_loader_we_raw;
+    wire [31:0] imem_loader_rdata;
+
+    //========================================================
+    // RISC-V run / secure control signals
+    //========================================================
+    wire        riscv_run;
+    wire        riscv_clrn;
+    wire        imem_loader_we;
+
+    wire        privileged_mode_dbg;
+    wire        access_denied_dbg;
+
+    reg         riscv_run_d;
+    wire        trigger_pulse;
+
+    //========================================================
+    // Reset and loader protection
+    //
+    // KEY[0] = reset active-low.
+    // riscv_run = 0:
+    //   - RISC-V bi giu reset
+    //   - Nios II duoc phep nap instruction memory
+    //
+    // riscv_run = 1:
+    //   - Tha reset cho RISC-V chay
+    //   - Khoa viec ghi tiep vao instruction memory
+    //========================================================
+    assign riscv_clrn = KEY[0] & riscv_run;
+
+    assign imem_loader_we = imem_loader_we_raw & ~riscv_run;
+
+    //========================================================
+    // Tao xung trigger 1 chu ky khi riscv_run chuyen 0 -> 1
+    //
+    // Khong noi truc tiep riscv_run vao trigger_valid vi
+    // riscv_run se giu muc 1 sau khi CPU bat dau chay.
+    //========================================================
+    always @(posedge CLOCK_50 or negedge KEY[0]) begin
+        if (!KEY[0])
+            riscv_run_d <= 1'b0;
+        else
+            riscv_run_d <= riscv_run;
+    end
+
+    assign trigger_pulse = riscv_run & ~riscv_run_d;
+
+    //========================================================
+    // He thong Nios II sinh tu Platform Designer
+    //========================================================
+    phong u_nios (
+        .clk_clk                                     (CLOCK_50),
+        .reset_reset_n                               (KEY[0]),
+
+        // Nios II nap machine code vao instruction memory
+        .pio_0_external_connection_export            (imem_loader_addr),
+        .riscv_imem_wdata_external_connection_export (imem_loader_wdata),
+        .riscv_imem_we_external_connection_export    (imem_loader_we_raw),
+
+        // Nios II doc lai instruction de kiem tra
+        .riscv_imem_rdata_external_connection_export (imem_loader_rdata),
+
+        // Bao hieu da nap xong va cho RISC-V bat dau chay
+        .riscv_run_external_connection_export        (riscv_run)
+    );
+
+    //========================================================
+    // RISC-V + Secure ChaCha20 SoC
+    //========================================================
+    soc_riscv u_riscv_soc (
+        .clk                 (CLOCK_50),
+        .clrn                (riscv_clrn),
+
+        // Khi RISC-V bat dau chay thi vao privileged mode
+        .trigger_valid       (trigger_pulse),
+
+        // Duong nap instruction memory tu Nios II
+        .imem_loader_we      (imem_loader_we),
+        .imem_loader_addr    (imem_loader_addr),
+        .imem_loader_wdata   (imem_loader_wdata),
+        .imem_loader_rdata   (imem_loader_rdata),
+
+        // Tin hieu debug
+        .privileged_mode_dbg (privileged_mode_dbg),
+        .access_denied_dbg   (access_denied_dbg)
+    );
+
+    //========================================================
+    // LED debug
+    //========================================================
+    // LEDR[0] = 1: Nios da cho RISC-V chay
+    // LEDR[1] = 1: RISC-V dang o privileged mode
+    // LEDR[2] = 1: CPU bi chan truy cap bus
+    assign LEDR[0]   = riscv_run;
+    assign LEDR[1]   = privileged_mode_dbg;
+    assign LEDR[2]   = access_denied_dbg;
+    assign LEDR[9:3] = 7'b0000000;
+
+endmodule

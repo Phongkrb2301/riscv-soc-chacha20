@@ -1,0 +1,114 @@
+/*
+WARNING: Do NOT edit the input and output ports in this file in a text
+editor if you plan to continue editing the block that represents it in
+the Block Editor! File corruption is VERY likely to occur.
+*/
+/*
+Copyright (C) 2018  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details.
+*/
+(header "symbol" (version "1.1"))
+(symbol
+	(rect 0 0 800 344)
+	(text "phong" (rect 383 -1 406 11)(font "Arial" (font_size 10)))
+	(text "inst" (rect 8 328 20 340)(font "Arial" ))
+	(port
+		(pt 0 72)
+		(input)
+		(text "clk_clk" (rect 0 0 27 12)(font "Arial" (font_size 8)))
+		(text "clk_clk" (rect 4 61 46 72)(font "Arial" (font_size 8)))
+		(line (pt 0 72)(pt 368 72)(line_width 1))
+	)
+	(port
+		(pt 0 112)
+		(input)
+		(text "reset_reset_n" (rect 0 0 56 12)(font "Arial" (font_size 8)))
+		(text "reset_reset_n" (rect 4 101 82 112)(font "Arial" (font_size 8)))
+		(line (pt 0 112)(pt 368 112)(line_width 1))
+	)
+	(port
+		(pt 0 192)
+		(input)
+		(text "riscv_imem_rdata_external_connection_export[31..0]" (rect 0 0 212 12)(font "Arial" (font_size 8)))
+		(text "riscv_imem_rdata_external_connection_export[31..0]" (rect 4 181 304 192)(font "Arial" (font_size 8)))
+		(line (pt 0 192)(pt 368 192)(line_width 3))
+	)
+	(port
+		(pt 0 152)
+		(output)
+		(text "riscv_imem_addr_external_connection_external_connection_export[5..0]" (rect 0 0 290 12)(font "Arial" (font_size 8)))
+		(text "riscv_imem_addr_external_connection_external_connection_export[5..0]" (rect 4 141 412 152)(font "Arial" (font_size 8)))
+		(line (pt 0 152)(pt 368 152)(line_width 3))
+	)
+	(port
+		(pt 0 232)
+		(output)
+		(text "riscv_imem_wdata_external_connection_export[31..0]" (rect 0 0 214 12)(font "Arial" (font_size 8)))
+		(text "riscv_imem_wdata_external_connection_export[31..0]" (rect 4 221 304 232)(font "Arial" (font_size 8)))
+		(line (pt 0 232)(pt 368 232)(line_width 3))
+	)
+	(port
+		(pt 0 272)
+		(output)
+		(text "riscv_imem_we_external_connection_export" (rect 0 0 179 12)(font "Arial" (font_size 8)))
+		(text "riscv_imem_we_external_connection_export" (rect 4 261 244 272)(font "Arial" (font_size 8)))
+		(line (pt 0 272)(pt 368 272)(line_width 1))
+	)
+	(port
+		(pt 0 312)
+		(output)
+		(text "riscv_run_external_connection_export" (rect 0 0 153 12)(font "Arial" (font_size 8)))
+		(text "riscv_run_external_connection_export" (rect 4 301 220 312)(font "Arial" (font_size 8)))
+		(line (pt 0 312)(pt 368 312)(line_width 1))
+	)
+	(drawing
+		(text "clk" (rect 353 43 724 99)(font "Arial" (color 128 0 0)(font_size 9)))
+		(text "clk" (rect 373 67 764 144)(font "Arial" (color 0 0 0)))
+		(text "reset" (rect 339 83 708 179)(font "Arial" (color 128 0 0)(font_size 9)))
+		(text "reset_n" (rect 373 107 788 224)(font "Arial" (color 0 0 0)))
+		(text "riscv_imem_addr_external_connection_external_connection" (rect 22 123 374 259)(font "Arial" (color 128 0 0)(font_size 9)))
+		(text "export" (rect 373 147 782 304)(font "Arial" (color 0 0 0)))
+		(text "riscv_imem_rdata_external_connection" (rect 141 163 498 339)(font "Arial" (color 128 0 0)(font_size 9)))
+		(text "export" (rect 373 187 782 384)(font "Arial" (color 0 0 0)))
+		(text "riscv_imem_wdata_external_connection" (rect 136 203 488 419)(font "Arial" (color 128 0 0)(font_size 9)))
+		(text "export" (rect 373 227 782 464)(font "Arial" (color 0 0 0)))
+		(text "riscv_imem_we_external_connection" (rect 154 243 506 499)(font "Arial" (color 128 0 0)(font_size 9)))
+		(text "export" (rect 373 267 782 544)(font "Arial" (color 0 0 0)))
+		(text "riscv_run_external_connection" (rect 192 283 558 579)(font "Arial" (color 128 0 0)(font_size 9)))
+		(text "export" (rect 373 307 782 624)(font "Arial" (color 0 0 0)))
+		(text " phong " (rect 772 328 1586 666)(font "Arial" ))
+		(line (pt 368 32)(pt 432 32)(line_width 1))
+		(line (pt 432 32)(pt 432 328)(line_width 1))
+		(line (pt 368 328)(pt 432 328)(line_width 1))
+		(line (pt 368 32)(pt 368 328)(line_width 1))
+		(line (pt 369 52)(pt 369 76)(line_width 1))
+		(line (pt 370 52)(pt 370 76)(line_width 1))
+		(line (pt 369 92)(pt 369 116)(line_width 1))
+		(line (pt 370 92)(pt 370 116)(line_width 1))
+		(line (pt 369 132)(pt 369 156)(line_width 1))
+		(line (pt 370 132)(pt 370 156)(line_width 1))
+		(line (pt 369 172)(pt 369 196)(line_width 1))
+		(line (pt 370 172)(pt 370 196)(line_width 1))
+		(line (pt 369 212)(pt 369 236)(line_width 1))
+		(line (pt 370 212)(pt 370 236)(line_width 1))
+		(line (pt 369 252)(pt 369 276)(line_width 1))
+		(line (pt 370 252)(pt 370 276)(line_width 1))
+		(line (pt 369 292)(pt 369 316)(line_width 1))
+		(line (pt 370 292)(pt 370 316)(line_width 1))
+		(line (pt 0 0)(pt 800 0)(line_width 1))
+		(line (pt 800 0)(pt 800 344)(line_width 1))
+		(line (pt 0 344)(pt 800 344)(line_width 1))
+		(line (pt 0 0)(pt 0 344)(line_width 1))
+	)
+)

@@ -1052,6 +1052,7 @@ module tb_apb_slave_chacha;
 
 endmodule
 */
+/*
 `timescale 1ns/1ps
 
 module testbench;
@@ -1098,6 +1099,7 @@ module testbench;
     initial begin
         clrn = 1'b0;
         cycle = 0;
+		  
 
         seen_last_input_write = 1'b0;
         seen_status_poll      = 1'b0;
@@ -1124,6 +1126,26 @@ module testbench;
         else
             cycle <= cycle + 1;
     end
+	 initial begin
+    $dumpfile("soc_full.vcd");
+
+    $dumpvars(0, testbench);
+
+    // CPU pipeline
+    $dumpvars(0, testbench.dut.u_cpu);
+
+    // AXI bridge
+    $dumpvars(0, testbench.dut.u_bridge);
+
+    // APB
+    $dumpvars(0, testbench.dut.PSEL);
+    $dumpvars(0, testbench.dut.PADDR);
+
+    // ChaCha20 core
+    $dumpvars(0, testbench.dut.u_chacha_core);
+
+    $dumpon;
+end
 
     //====================================================
     // LOAD PROGRAM HEX
@@ -1382,23 +1404,487 @@ module testbench;
     end
 
 always @(posedge clk) begin
-    if (dut.u_chacha.data_out_valid) begin
-        $display("w0  = %h", dut.u_chacha.data_out[31:0]);
-        $display("w1  = %h", dut.u_chacha.data_out[63:32]);
-        $display("w2  = %h", dut.u_chacha.data_out[95:64]);
-        $display("w3  = %h", dut.u_chacha.data_out[127:96]);
-        $display("w4  = %h", dut.u_chacha.data_out[159:128]);
-        $display("w5  = %h", dut.u_chacha.data_out[191:160]);
-        $display("w6  = %h", dut.u_chacha.data_out[223:192]);
-        $display("w7  = %h", dut.u_chacha.data_out[255:224]);
-        $display("w8  = %h", dut.u_chacha.data_out[287:256]);
-        $display("w9  = %h", dut.u_chacha.data_out[319:288]);
-        $display("w10 = %h", dut.u_chacha.data_out[351:320]);
-        $display("w11 = %h", dut.u_chacha.data_out[383:352]);
-        $display("w12 = %h", dut.u_chacha.data_out[415:384]);
-        $display("w13 = %h", dut.u_chacha.data_out[447:416]);
-        $display("w14 = %h", dut.u_chacha.data_out[479:448]);
-        $display("w15 = %h", dut.u_chacha.data_out[511:480]);
+    if (dut.u_chacha_core.data_out_valid) begin
+        $display("w0  = %h", dut.u_chacha_core.data_out[31:0]);
+        $display("w1  = %h", dut.u_chacha_core.data_out[63:32]);
+        $display("w2  = %h", dut.u_chacha_core.data_out[95:64]);
+        $display("w3  = %h", dut.u_chacha_core.data_out[127:96]);
+        $display("w4  = %h", dut.u_chacha_core.data_out[159:128]);
+        $display("w5  = %h", dut.u_chacha_core.data_out[191:160]);
+        $display("w6  = %h", dut.u_chacha_core.data_out[223:192]);
+        $display("w7  = %h", dut.u_chacha_core.data_out[255:224]);
+        $display("w8  = %h", dut.u_chacha_core.data_out[287:256]);
+        $display("w9  = %h", dut.u_chacha_core.data_out[319:288]);
+        $display("w10 = %h", dut.u_chacha_core.data_out[351:320]);
+        $display("w11 = %h", dut.u_chacha_core.data_out[383:352]);
+        $display("w12 = %h", dut.u_chacha_core.data_out[415:384]);
+        $display("w13 = %h", dut.u_chacha_core.data_out[447:416]);
+        $display("w14 = %h", dut.u_chacha_core.data_out[479:448]);
+        $display("w15 = %h", dut.u_chacha_core.data_out[511:480]);
     end
 end
+endmodule
+*/
+`timescale 1ns/1ps
+
+module testbench;
+
+    reg clk;
+    reg clrn;
+
+    reg trigger_valid;
+    reg enable_trigger;
+
+    integer cycle;
+
+    //====================================================
+    // DUT
+    //====================================================
+    soc_riscv dut (
+        .clk           (clk),
+        .clrn          (clrn),
+        .trigger_valid (trigger_valid)
+    );
+
+    //====================================================
+    // FLAGS
+    //====================================================
+    reg seen_last_input_write;
+    reg seen_status_poll;
+    reg seen_done;
+    reg seen_out0_read;
+    reg seen_out1_read;
+    reg seen_out2_read;
+    reg seen_out3_read;
+    reg seen_ctr_lo_read;
+    reg seen_ctr_hi_read;
+    reg seen_init;
+    reg seen_next;
+    reg seen_access_denied;
+
+    //====================================================
+    // CLOCK : 100 MHz
+    //====================================================
+    initial begin
+        clk = 1'b0;
+        forever #5 clk = ~clk;
+    end
+
+    //====================================================
+    // RESET
+    //====================================================
+    initial begin
+        clrn = 1'b0;
+        cycle = 0;
+
+        trigger_valid  = 1'b0;
+        enable_trigger = 1'b0;
+
+        seen_last_input_write = 1'b0;
+        seen_status_poll      = 1'b0;
+        seen_done             = 1'b0;
+        seen_out0_read        = 1'b0;
+        seen_out1_read        = 1'b0;
+        seen_out2_read        = 1'b0;
+        seen_out3_read        = 1'b0;
+        seen_ctr_lo_read      = 1'b0;
+        seen_ctr_hi_read      = 1'b0;
+        seen_init             = 1'b0;
+        seen_next             = 1'b0;
+        seen_access_denied    = 1'b0;
+
+        if ($test$plusargs("TRIGGER")) begin
+            enable_trigger = 1'b1;
+        end
+
+        repeat (5) @(posedge clk);
+        clrn = 1'b1;
+    end
+
+    //====================================================
+// TRIGGER CONTROL
+//====================================================
+initial begin
+    wait (clrn == 1'b1);
+
+    trigger_valid = 1'b0;
+
+    if (enable_trigger) begin
+        $display("==========================================");
+        $display("TEST MODE: WITH TRIGGER");
+        $display("==========================================");
+
+        // Cho CPU chạy một vài chu kỳ trước khi mở quyền
+        repeat (10) @(posedge clk);
+
+        // Phát trigger ở cạnh xuống để DUT chắc chắn
+        // đọc được trigger_valid = 1 tại cạnh lên kế tiếp
+        @(negedge clk);
+        trigger_valid = 1'b1;
+
+        @(negedge clk);
+        trigger_valid = 1'b0;
+    end
+    else begin
+        $display("==========================================");
+        $display("TEST MODE: NO TRIGGER");
+        $display("==========================================");
+
+        trigger_valid = 1'b0;
+    end
+end
+
+    //====================================================
+    // CYCLE COUNTER
+    //====================================================
+    always @(posedge clk) begin
+        if (!clrn)
+            cycle <= 0;
+        else
+            cycle <= cycle + 1;
+    end
+
+    //====================================================
+    // LOAD PROGRAM HEX
+    //====================================================
+   initial begin
+    $readmemh("program.hex", dut.u_cpu.if_stage.inst_mem.rom);
+end
+    
+
+    //====================================================
+    // DUMP
+    //====================================================
+    initial begin
+        $dumpfile("soc_riscv_secure_trigger.vcd");
+        $dumpvars(0, testbench);
+
+        $dumpvars(0, testbench.dut.u_cpu);
+        $dumpvars(0, testbench.dut.u_cpu_axi);
+        $dumpvars(0, testbench.dut.u_bridge);
+        $dumpvars(0, testbench.dut.u_apb);
+        $dumpvars(0, testbench.dut.u_chacha_core);
+
+        $dumpon;
+    end
+
+    //====================================================
+    // SECURE MODE MONITOR
+    //====================================================
+    always @(posedge clk) begin
+        if (clrn) begin
+            if (trigger_valid || dut.privileged_mode || dut.cpu_access_denied) begin
+                $display("[SECURE] cycle=%0d trigger_valid=%b privileged_mode=%b access_denied=%b",
+                    cycle,
+                    trigger_valid,
+                    dut.privileged_mode,
+                    dut.cpu_access_denied
+                );
+            end
+
+            if (dut.cpu_access_denied) begin
+                seen_access_denied <= 1'b1;
+            end
+        end
+    end
+
+    //====================================================
+    // CPU BUS MONITOR
+    //====================================================
+    always @(posedge clk) begin
+        if (clrn) begin
+            if (dut.cpu_write) begin
+                $display("[CPU-WR] cycle=%0d pc=%h addr=%h wdata=%h ready=%b",
+                    cycle,
+                    dut.pc,
+                    dut.cpu_addr,
+                    dut.cpu_wdata,
+                    dut.cpu_ready
+                );
+            end
+
+            if (dut.cpu_read) begin
+                $display("[CPU-RD] cycle=%0d pc=%h addr=%h rdata=%h ready=%b",
+                    cycle,
+                    dut.pc,
+                    dut.cpu_addr,
+                    dut.cpu_rdata,
+                    dut.cpu_ready
+                );
+            end
+        end
+    end
+
+    //====================================================
+    // GATED CPU BUS MONITOR
+    //====================================================
+    always @(posedge clk) begin
+        if (clrn) begin
+            if (dut.gated_cpu_write || dut.gated_cpu_read) begin
+                $display("[GATED-CPU] cycle=%0d write=%b read=%b addr=%h wdata=%h ready=%b",
+                    cycle,
+                    dut.gated_cpu_write,
+                    dut.gated_cpu_read,
+                    dut.gated_cpu_addr,
+                    dut.gated_cpu_wdata,
+                    dut.gated_cpu_ready
+                );
+            end
+        end
+    end
+
+    //====================================================
+    // AXI MONITOR
+    //====================================================
+    always @(posedge clk) begin
+        if (clrn) begin
+            if (dut.axi_awvalid || dut.axi_wvalid || dut.axi_arvalid ||
+                dut.axi_bvalid  || dut.axi_rvalid) begin
+
+                $display("[AXI] cycle=%0d", cycle);
+                $display("      AW: valid=%b ready=%b addr=%h",
+                    dut.axi_awvalid, dut.axi_awready, dut.axi_awaddr);
+                $display("      W : valid=%b ready=%b data=%h strb=%h",
+                    dut.axi_wvalid, dut.axi_wready, dut.axi_wdata, dut.axi_wstrb);
+                $display("      B : valid=%b ready=%b resp=%b",
+                    dut.axi_bvalid, dut.axi_bready, dut.axi_bresp);
+                $display("      AR: valid=%b ready=%b addr=%h",
+                    dut.axi_arvalid, dut.axi_arready, dut.axi_araddr);
+                $display("      R : valid=%b ready=%b data=%h resp=%b",
+                    dut.axi_rvalid, dut.axi_rready, dut.axi_rdata, dut.axi_rresp);
+            end
+        end
+    end
+
+    //====================================================
+    // APB MONITOR
+    //====================================================
+    always @(posedge clk) begin
+        if (clrn) begin
+            if (dut.PSEL || dut.PENABLE) begin
+                $display("[APB] cycle=%0d PSEL=%b PEN=%b PWRITE=%b PADDR=%h PWDATA=%h PRDATA=%h PREADY=%b PSLVERR=%b",
+                    cycle,
+                    dut.PSEL,
+                    dut.PENABLE,
+                    dut.PWRITE,
+                    dut.PADDR,
+                    dut.PWDATA,
+                    dut.PRDATA,
+                    dut.PREADY,
+                    dut.PSLVERR
+                );
+            end
+        end
+    end
+
+    //====================================================
+    // CHACHA MONITOR
+    //====================================================
+    always @(posedge clk) begin
+        if (clrn) begin
+            if (dut.chacha_init) begin
+                seen_init <= 1'b1;
+                $display("[CHACHA] INIT at cycle=%0d ctr=%h", cycle, dut.chacha_ctr);
+            end
+
+            if (dut.chacha_next) begin
+                seen_next <= 1'b1;
+                $display("[CHACHA] NEXT at cycle=%0d ctr=%h", cycle, dut.chacha_ctr);
+            end
+
+            if (dut.chacha_data_out_valid) begin
+                $display("[CHACHA] DATA_OUT_VALID at cycle=%0d data_out[511:480]=%h data_out[31:0]=%h",
+                    cycle,
+                    dut.chacha_data_out[511:480],
+                    dut.chacha_data_out[31:0]
+                );
+            end
+        end
+    end
+
+    //====================================================
+    // APB ADDRESS CHECK
+    //====================================================
+    always @(posedge clk) begin
+        if (clrn && dut.PSEL && dut.PENABLE && dut.PREADY) begin
+
+            if (dut.PWRITE) begin
+                if (!(dut.PADDR >= 32'h4000_0000 && dut.PADDR <= 32'h4000_003C)) begin
+                    $display("ERROR: illegal APB WRITE addr=%h cycle=%0d", dut.PADDR, cycle);
+                    $stop;
+                end
+            end
+
+            if (!dut.PWRITE) begin
+                if (!(
+                    (dut.PADDR == 32'h4000_0040) ||
+                    (dut.PADDR >= 32'h4000_0080 && dut.PADDR <= 32'h4000_00BC) ||
+                    (dut.PADDR == 32'h4000_00C0) ||
+                    (dut.PADDR == 32'h4000_00C4)
+                )) begin
+                    $display("ERROR: illegal APB READ addr=%h cycle=%0d", dut.PADDR, cycle);
+                    $stop;
+                end
+            end
+
+            if (dut.PSLVERR) begin
+                $display("ERROR: PSLVERR asserted at addr=%h cycle=%0d", dut.PADDR, cycle);
+                $stop;
+            end
+        end
+    end
+
+    //====================================================
+    // FUNCTIONAL CHECK
+    //====================================================
+    always @(posedge clk) begin
+        if (clrn && dut.PSEL && dut.PENABLE && dut.PREADY) begin
+
+            if (dut.PWRITE && dut.PADDR == 32'h4000_003C) begin
+                seen_last_input_write <= 1'b1;
+                $display("OK: write DATA_IN15 (0x4000_003C) detected");
+            end
+
+            if (!dut.PWRITE && dut.PADDR == 32'h4000_0040) begin
+                seen_status_poll <= 1'b1;
+                $display("OK: status read PRDATA=%h", dut.PRDATA);
+
+                if (dut.PRDATA[1]) begin
+                    seen_done <= 1'b1;
+                    $display("OK: out_valid detected in STATUS");
+                end
+            end
+
+            if (!dut.PWRITE && dut.PADDR == 32'h4000_0080) begin
+                seen_out0_read <= 1'b1;
+                $display("OK: DATA_OUT0 read = %h", dut.PRDATA);
+            end
+
+            if (!dut.PWRITE && dut.PADDR == 32'h4000_0084) begin
+                seen_out1_read <= 1'b1;
+                $display("OK: DATA_OUT1 read = %h", dut.PRDATA);
+            end
+
+            if (!dut.PWRITE && dut.PADDR == 32'h4000_0088) begin
+                seen_out2_read <= 1'b1;
+                $display("OK: DATA_OUT2 read = %h", dut.PRDATA);
+            end
+
+            if (!dut.PWRITE && dut.PADDR == 32'h4000_008C) begin
+                seen_out3_read <= 1'b1;
+                $display("OK: DATA_OUT3 read = %h", dut.PRDATA);
+            end
+
+            if (!dut.PWRITE && dut.PADDR == 32'h4000_00C0) begin
+                seen_ctr_lo_read <= 1'b1;
+                $display("OK: CTR_LO read = %h", dut.PRDATA);
+            end
+
+            if (!dut.PWRITE && dut.PADDR == 32'h4000_00C4) begin
+                seen_ctr_hi_read <= 1'b1;
+                $display("OK: CTR_HI read = %h", dut.PRDATA);
+            end
+        end
+    end
+
+    //====================================================
+    // PRINT CHACHA WORDS
+    //====================================================
+    always @(posedge clk) begin
+        if (dut.u_chacha_core.data_out_valid) begin
+            $display("w0  = %h", dut.u_chacha_core.data_out[31:0]);
+            $display("w1  = %h", dut.u_chacha_core.data_out[63:32]);
+            $display("w2  = %h", dut.u_chacha_core.data_out[95:64]);
+            $display("w3  = %h", dut.u_chacha_core.data_out[127:96]);
+            $display("w4  = %h", dut.u_chacha_core.data_out[159:128]);
+            $display("w5  = %h", dut.u_chacha_core.data_out[191:160]);
+            $display("w6  = %h", dut.u_chacha_core.data_out[223:192]);
+            $display("w7  = %h", dut.u_chacha_core.data_out[255:224]);
+            $display("w8  = %h", dut.u_chacha_core.data_out[287:256]);
+            $display("w9  = %h", dut.u_chacha_core.data_out[319:288]);
+            $display("w10 = %h", dut.u_chacha_core.data_out[351:320]);
+            $display("w11 = %h", dut.u_chacha_core.data_out[383:352]);
+            $display("w12 = %h", dut.u_chacha_core.data_out[415:384]);
+            $display("w13 = %h", dut.u_chacha_core.data_out[447:416]);
+            $display("w14 = %h", dut.u_chacha_core.data_out[479:448]);
+            $display("w15 = %h", dut.u_chacha_core.data_out[511:480]);
+        end
+    end
+
+    //====================================================
+    // TIMEOUT + FINAL CHECK
+    //====================================================
+    initial begin
+        wait (clrn == 1'b1);
+
+        repeat (2000) @(posedge clk);
+
+        $display("==========================================");
+        $display("FINAL CHECK");
+        $display("enable_trigger        = %b", enable_trigger);
+        $display("privileged_mode       = %b", dut.privileged_mode);
+        $display("seen_access_denied    = %b", seen_access_denied);
+        $display("seen_last_input_write = %b", seen_last_input_write);
+        $display("seen_status_poll      = %b", seen_status_poll);
+        $display("seen_done             = %b", seen_done);
+        $display("seen_out0_read        = %b", seen_out0_read);
+        $display("seen_out1_read        = %b", seen_out1_read);
+        $display("seen_out2_read        = %b", seen_out2_read);
+        $display("seen_out3_read        = %b", seen_out3_read);
+        $display("seen_ctr_lo_read      = %b", seen_ctr_lo_read);
+        $display("seen_ctr_hi_read      = %b", seen_ctr_hi_read);
+        $display("seen_init             = %b", seen_init);
+        $display("seen_next             = %b", seen_next);
+        $display("==========================================");
+
+        if (enable_trigger) begin
+            if (!seen_last_input_write) begin
+                $display("FAIL: WITH TRIGGER but CPU never wrote 0x4000_003C");
+                $stop;
+            end
+
+            if (!seen_status_poll) begin
+                $display("FAIL: WITH TRIGGER but CPU never polled STATUS");
+                $stop;
+            end
+
+            if (!seen_done) begin
+                $display("FAIL: WITH TRIGGER but STATUS never showed out_valid");
+                $stop;
+            end
+
+            if (!seen_out0_read || !seen_out1_read || !seen_out2_read || !seen_out3_read) begin
+                $display("FAIL: WITH TRIGGER but CPU did not read enough DATA_OUT words");
+                $stop;
+            end
+
+            if (!seen_ctr_lo_read || !seen_ctr_hi_read) begin
+                $display("FAIL: WITH TRIGGER but CPU did not read CTR_LO / CTR_HI");
+                $stop;
+            end
+
+            if (!seen_init && !seen_next) begin
+                $display("FAIL: WITH TRIGGER but no chacha_init / chacha_next observed");
+                $stop;
+            end
+
+            $display("PASS: WITH TRIGGER, full SoC path works.");
+        end
+        else begin
+            if (!seen_access_denied) begin
+                $display("FAIL: NO TRIGGER but access_denied was never asserted");
+                $stop;
+            end
+
+            if (seen_last_input_write || seen_status_poll || seen_init || seen_next) begin
+                $display("FAIL: NO TRIGGER but CPU still reached AXI/APB/ChaCha path");
+                $stop;
+            end
+
+            $display("PASS: NO TRIGGER, CPU was blocked before AXI/APB.");
+        end
+
+        $finish;
+    end
+
 endmodule

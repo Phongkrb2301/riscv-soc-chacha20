@@ -1,0 +1,308 @@
+#include <stdio.h>
+#include <stdint.h>
+
+#include "system.h"
+#include "altera_avalon_pio_regs.h"
+#include "sys/alt_busy_sleep.h"
+
+/*
+ * ============================================================
+ * RISC-V machine code program
+ * ============================================================
+ *
+ * Chuc nang:
+ *   - x10 = 0x4000_0000, base address cua ChaCha20 APB
+ *   - Ghi 16 word input vao 0x4000_0000 -> 0x4000_003C
+ *   - Poll STATUS tai 0x4000_0040, cho bit DONE = bit 1
+ *   - Doc 16 word output tu 0x4000_0080 -> 0x4000_00BC
+ *   - Doc word cuoi 0x4000_00BC se kich hoat exit_privileged
+ *   - Loop vo han sau khi hoan thanh
+ *
+ * Da sua:
+ *   - OUT[4] doc tai 0x90
+ *   - OUT[5] doc tai 0x94
+ *   - Word output cuoi la 0xBC
+ */
+static const uint32_t riscv_program[] = {
+    /* x10 = 0x4000_0000 */
+    0x40000537,    /* lui  x10, 0x40000 */
+
+    /* Ghi DATA_IN[0] -> DATA_IN[15] */
+    0x00100293,    /* addi x5, x0, 1  */
+    0x00552023,    /* sw   x5, 0x00(x10) */
+
+    0x00200293,    /* addi x5, x0, 2  */
+    0x00552223,    /* sw   x5, 0x04(x10) */
+
+    0x00300293,    /* addi x5, x0, 3  */
+    0x00552423,    /* sw   x5, 0x08(x10) */
+
+    0x00400293,    /* addi x5, x0, 4  */
+    0x00552623,    /* sw   x5, 0x0C(x10) */
+
+    0x00500293,    /* addi x5, x0, 5  */
+    0x00552823,    /* sw   x5, 0x10(x10) */
+
+    0x00600293,    /* addi x5, x0, 6  */
+    0x00552a23,    /* sw   x5, 0x14(x10) */
+
+    0x00700293,    /* addi x5, x0, 7  */
+    0x00552c23,    /* sw   x5, 0x18(x10) */
+
+    0x00800293,    /* addi x5, x0, 8  */
+    0x00552e23,    /* sw   x5, 0x1C(x10) */
+
+    0x00900293,    /* addi x5, x0, 9  */
+    0x02552023,    /* sw   x5, 0x20(x10) */
+
+    0x00a00293,    /* addi x5, x0, 10 */
+    0x02552223,    /* sw   x5, 0x24(x10) */
+
+    0x00b00293,    /* addi x5, x0, 11 */
+    0x02552423,    /* sw   x5, 0x28(x10) */
+
+    0x00c00293,    /* addi x5, x0, 12 */
+    0x02552623,    /* sw   x5, 0x2C(x10) */
+
+    0x00d00293,    /* addi x5, x0, 13 */
+    0x02552823,    /* sw   x5, 0x30(x10) */
+
+    0x00e00293,    /* addi x5, x0, 14 */
+    0x02552a23,    /* sw   x5, 0x34(x10) */
+
+    0x00f00293,    /* addi x5, x0, 15 */
+    0x02552c23,    /* sw   x5, 0x38(x10) */
+
+    0x01000293,    /* addi x5, x0, 16 */
+    0x02552e23,    /* sw   x5, 0x3C(x10) */
+
+    /*
+     * Cho DONE tai STATUS offset 0x40.
+     * Gia dinh bit 1 = done.
+     */
+    0x04052303,    /* wait: lw   x6, 0x40(x10) */
+    0x00237313,    /*       andi x6, x6, 2     */
+    0xfe030ce3,    /*       beq  x6, x0, wait  */
+
+    /*
+     * Doc 16 word output tu 0x80 den 0xBC.
+     * Khi doc 0xBC, soc_riscv se thoat privileged mode.
+     */
+    0x08052a03,    /* lw x20, 0x80(x10)  OUT[0]  */
+    0x08452a83,    /* lw x21, 0x84(x10)  OUT[1]  */
+    0x08852b03,    /* lw x22, 0x88(x10)  OUT[2]  */
+    0x08c52b83,    /* lw x23, 0x8C(x10)  OUT[3]  */
+    0x09052c03,    /* lw x24, 0x90(x10)  OUT[4]  */
+    0x09452c83,    /* lw x25, 0x94(x10)  OUT[5]  */
+    0x09852d03,    /* lw x26, 0x98(x10)  OUT[6]  */
+    0x09c52d83,    /* lw x27, 0x9C(x10)  OUT[7]  */
+    0x0a052e03,    /* lw x28, 0xA0(x10)  OUT[8]  */
+    0x0a452e83,    /* lw x29, 0xA4(x10)  OUT[9]  */
+    0x0a852f03,    /* lw x30, 0xA8(x10)  OUT[10] */
+    0x0ac52f83,    /* lw x31, 0xAC(x10)  OUT[11] */
+    0x0b052283,    /* lw x5,  0xB0(x10)  OUT[12] */
+    0x0b452303,    /* lw x6,  0xB4(x10)  OUT[13] */
+    0x0b852383,    /* lw x7,  0xB8(x10)  OUT[14] */
+    0x0bc52403,    /* lw x8,  0xBC(x10)  OUT[15] */
+
+    /* Dung tai day */
+    0x0000006f     /* jal x0, 0 */
+};
+
+#define PROGRAM_WORDS \
+    ((uint32_t)(sizeof(riscv_program) / sizeof(riscv_program[0])))
+
+/*
+ * Delay ngan cho PIO on dinh.
+ */
+static void delay_short(void)
+{
+    alt_busy_sleep(10);
+}
+
+/*
+ * Ghi mot word instruction vao IMEM cua RISC-V.
+ *
+ * addr la dia chi word:
+ *   addr = 0  -> rom[0]
+ *   addr = 1  -> rom[1]
+ */
+static void imem_write_word(uint32_t addr, uint32_t data)
+{
+    /*
+     * WE = 0 truoc khi dat dia chi va du lieu.
+     */
+    IOWR_ALTERA_AVALON_PIO_DATA(RISCV_IMEM_WE_BASE, 0);
+
+    IOWR_ALTERA_AVALON_PIO_DATA(RISCV_IMEM_ADDR_BASE, addr);
+    IOWR_ALTERA_AVALON_PIO_DATA(RISCV_IMEM_WDATA_BASE, data);
+
+    delay_short();
+
+    /*
+     * Tao xung ghi.
+     */
+    IOWR_ALTERA_AVALON_PIO_DATA(RISCV_IMEM_WE_BASE, 1);
+    delay_short();
+
+    IOWR_ALTERA_AVALON_PIO_DATA(RISCV_IMEM_WE_BASE, 0);
+    delay_short();
+}
+
+/*
+ * Doc mot word tu IMEM de kiem tra viec nap.
+ */
+static uint32_t imem_read_word(uint32_t addr)
+{
+    IOWR_ALTERA_AVALON_PIO_DATA(RISCV_IMEM_ADDR_BASE, addr);
+
+    delay_short();
+
+    return IORD_ALTERA_AVALON_PIO_DATA(RISCV_IMEM_RDATA_BASE);
+}
+
+/*
+ * Nap toan bo machine code vao IMEM cua RISC-V.
+ */
+static void load_program(void)
+{
+    uint32_t i;
+
+    printf("\nLoading RISC-V program...\n");
+
+    for (i = 0; i < PROGRAM_WORDS; i++) {
+        imem_write_word(i, riscv_program[i]);
+
+        printf("WRITE IMEM[%02lu] = 0x%08lx\n",
+               (unsigned long)i,
+               (unsigned long)riscv_program[i]);
+    }
+}
+
+/*
+ * Doc nguoc lai toan bo IMEM.
+ *
+ * Return:
+ *   0 = tat ca dung
+ *   1 = co loi
+ */
+static int verify_program(void)
+{
+    uint32_t i;
+    uint32_t readback;
+    int fail = 0;
+
+    printf("\nVerifying instruction memory...\n");
+
+    for (i = 0; i < PROGRAM_WORDS; i++) {
+        readback = imem_read_word(i);
+
+        if (readback != riscv_program[i]) {
+            printf("FAIL IMEM[%02lu]: read = 0x%08lx, expected = 0x%08lx\n",
+                   (unsigned long)i,
+                   (unsigned long)readback,
+                   (unsigned long)riscv_program[i]);
+
+            fail = 1;
+        }
+        else {
+            printf("PASS IMEM[%02lu] = 0x%08lx\n",
+                   (unsigned long)i,
+                   (unsigned long)readback);
+        }
+    }
+
+    return fail;
+}
+
+int main(void)
+{
+    int verify_fail;
+
+    printf("\n");
+    printf("============================================\n");
+    printf(" Nios II -> RISC-V Secure ChaCha20 Loader\n");
+    printf("============================================\n");
+    printf("Program size: %lu instructions, %lu bytes\n",
+           (unsigned long)PROGRAM_WORDS,
+           (unsigned long)(PROGRAM_WORDS * 4));
+
+    /*
+     * Buoc 1:
+     * Giu CPU RISC-V reset trong khi nap instruction.
+     *
+     * Trong top da sua:
+     *   riscv_run = 0 chi reset CPU RISC-V.
+     *   KEY trigger va privilege_controller van hoat dong.
+     */
+    IOWR_ALTERA_AVALON_PIO_DATA(RISCV_RUN_BASE, 0);
+    IOWR_ALTERA_AVALON_PIO_DATA(RISCV_IMEM_WE_BASE, 0);
+
+    delay_short();
+
+    /*
+     * Buoc 2:
+     * Nap machine code.
+     */
+    load_program();
+
+    /*
+     * Buoc 3:
+     * Doc nguoc lai IMEM de xac nhan Nios II nap dung.
+     */
+    verify_fail = verify_program();
+
+    if (verify_fail != 0) {
+        printf("\n");
+        printf("============================================\n");
+        printf(" IMEM LOAD FAIL\n");
+        printf(" RISC-V WILL NOT START\n");
+        printf("============================================\n");
+
+        while (1) {
+        }
+    }
+
+    printf("\n");
+    printf("============================================\n");
+    printf(" IMEM LOAD PASS\n");
+    printf(" All instructions were loaded correctly.\n");
+    printf("============================================\n");
+
+    /*
+     * Buoc 4:
+     * Trigger privileged mode bang nut nhan phan cung.
+     *
+     * Trong top-level:
+     *   KEY[1] -> key_trigger_onepulse
+     *          -> trigger_valid_key
+     *          -> soc_riscv.trigger_valid
+     *
+     * LEDR[1] = privileged_mode_dbg.
+     * Sau khi nhan KEY[1], LEDR[1] phai sang.
+     */
+    printf("\nNow press KEY[1] on FPGA board.\n");
+    printf("Check LEDR[1] is ON: privileged_mode enabled.\n");
+    printf("Then press Enter in this console to start RISC-V.\n");
+
+    getchar();
+
+    /*
+     * Buoc 5:
+     * Cho CPU RISC-V bat dau chay chuong trinh vua nap.
+     */
+    IOWR_ALTERA_AVALON_PIO_DATA(RISCV_RUN_BASE, 1);
+
+    printf("\n");
+    printf("============================================\n");
+    printf(" RISC-V STARTED\n");
+    printf("============================================\n");
+    printf("LEDR[0] should be ON: riscv_run = 1.\n");
+    printf("Observe ChaCha20/APB signals in SignalTap.\n");
+    printf("After RISC-V reads 0x4000_00BC, LEDR[1] should turn OFF.\n");
+
+    while (1) {
+    }
+
+    return 0;
+}

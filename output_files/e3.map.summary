@@ -1,13 +1,13 @@
-Analysis & Synthesis Status : Successful - Sat Apr 25 15:42:32 2026
+Analysis & Synthesis Status : Successful - Thu May 28 15:01:16 2026
 Quartus Prime Version : 18.1.0 Build 625 09/12/2018 SJ Lite Edition
 Revision Name : e3
-Top-level Entity Name : soc_riscv
+Top-level Entity Name : top_nios_riscv
 Family : Cyclone V
 Logic utilization (in ALMs) : N/A
-Total registers : 0
-Total pins : 2
+Total registers : 5359
+Total pins : 15
 Total virtual pins : 0
-Total block memory bits : 0
+Total block memory bits : 277,504
 Total DSP Blocks : 0
 Total HSSI RX PCSs : 0
 Total HSSI PMA RX Deserializers : 0

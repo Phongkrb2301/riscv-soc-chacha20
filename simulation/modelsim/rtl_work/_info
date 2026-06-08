@@ -9,7 +9,7 @@ z2
 cModel Technology
 Z0 dC:/Users/phong/OneDrive/Desktop/riscv/simulation/modelsim
 vadd
-Z1 !s110 1777106305
+Z1 !s110 1779941171
 !i10b 1
 !s100 0V=>o8N]4[C0>Z6SUd<M[0
 IIkl;=QHL5d_a2mV1BcLi21
@@ -23,7 +23,7 @@ Z3 OV;L;10.5b;63
 r1
 !s85 0
 31
-Z4 !s108 1777106305.000000
+Z4 !s108 1779941171.000000
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/adder_1.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/adder_1.v|
 !i113 1
@@ -31,7 +31,7 @@ Z5 o-vlog01compat -work work
 Z6 !s92 -vlog01compat -work work +incdir+C:/Users/phong/OneDrive/Desktop/riscv
 Z7 tCvgOpt 0
 vaddsub32
-Z8 !s110 1777106302
+Z8 !s110 1779941169
 !i10b 1
 !s100 oOLiY1F@oS@hd8NNEAD=g0
 IFJGY`55Y4h0ijlNkfoXk^3
@@ -45,7 +45,7 @@ R3
 r1
 !s85 0
 31
-Z9 !s108 1777106302.000000
+Z9 !s108 1779941169.000000
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/rv32_addsub.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/rv32_addsub.v|
 !i113 1
@@ -53,7 +53,7 @@ R5
 R6
 R7
 vapb_slave
-Z10 !s110 1777106306
+R1
 !i10b 1
 !s100 n7=2i@WGf]T[5hSi?Qgk91
 ICgX19;YzCXeAC?RiaUFkl2
@@ -67,7 +67,7 @@ R3
 r1
 !s85 0
 31
-Z11 !s108 1777106306.000000
+R4
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/module apb_slave.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/module apb_slave.v|
 !i113 1
@@ -76,7 +76,7 @@ R6
 R7
 vbridge32
 DXx6 sv_std 3 std 0 22 AD7iAPLo6nTIKk<N0eo=D3
-Z12 !s110 1777106307
+Z10 !s110 1779941172
 !i10b 1
 !s100 4fAoX;nUi0Z:2<Y=e20O>2
 I6dUlb@^R:NM5]1]U>^6gc0
@@ -92,7 +92,7 @@ R3
 r1
 !s85 0
 31
-Z13 !s108 1777106307.000000
+Z11 !s108 1779941172.000000
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/axi_apb.sv|
 !s90 -reportprogress|300|-sv|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/axi_apb.sv|
 !i113 1
@@ -122,7 +122,7 @@ R5
 R6
 R7
 vchacha_qr
-R10
+R1
 !i10b 1
 !s100 YPL:d`YQR:HBHfUC<DB3M1
 IJIB0QYENj@2hX<U^A;B<d2
@@ -131,12 +131,12 @@ R0
 w1776325708
 8C:/Users/phong/OneDrive/Desktop/riscv/chacha_qr.v
 FC:/Users/phong/OneDrive/Desktop/riscv/chacha_qr.v
-Z14 L0 43
+Z12 L0 43
 R3
 r1
 !s85 0
 31
-R11
+R4
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/chacha_qr.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/chacha_qr.v|
 !i113 1
@@ -232,7 +232,7 @@ R5
 R6
 R7
 vcla_4
-Z15 !s110 1777106304
+Z13 !s110 1779941170
 !i10b 1
 !s100 RP54Ok037LTBJBGcDo<0Q1
 In:L_P?dXVD;965zY>n;gA1
@@ -246,7 +246,7 @@ R3
 r1
 !s85 0
 31
-Z16 !s108 1777106304.000000
+Z14 !s108 1779941170.000000
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/adder_4.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/adder_4.v|
 !i113 1
@@ -254,7 +254,7 @@ R5
 R6
 R7
 vcla_8
-R15
+R13
 !i10b 1
 !s100 ?9ZfEf_;h5od>6b]lf;To0
 IRS5ROj0P=5OMH@BQBAf>h3
@@ -268,15 +268,37 @@ R3
 r1
 !s85 0
 31
-R16
+R14
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/adder_8.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/adder_8.v|
 !i113 1
 R5
 R6
 R7
+vcpu_secure_gate
+R10
+!i10b 1
+!s100 5Rb2RNKU95?>UbkB<;KO60
+IdmQNTCz8>^jlQ;hgDjNz`0
+R2
+R0
+w1779937211
+8C:/Users/phong/OneDrive/Desktop/riscv/module cpu_secure_gate.v
+FC:/Users/phong/OneDrive/Desktop/riscv/module cpu_secure_gate.v
+L0 1
+R3
+r1
+!s85 0
+31
+R11
+!s107 C:/Users/phong/OneDrive/Desktop/riscv/module cpu_secure_gate.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/module cpu_secure_gate.v|
+!i113 1
+R5
+R6
+R7
 vcpu_to_axi_bridge
-R15
+R13
 !i10b 1
 !s100 I2Z_Y2W;@JB5[OmX^URDX1
 ICZ<R_F32B1cg2aH5mgOam3
@@ -290,7 +312,7 @@ R3
 r1
 !s85 0
 31
-R16
+R14
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/cpu_axi.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/cpu_axi.v|
 !i113 1
@@ -298,7 +320,7 @@ R5
 R6
 R7
 vdec5e
-R15
+R13
 !i10b 1
 !s100 l=H2RoA>:k73:=[DOYO730
 IYC>V5Q<<HTc;021lVVbZ:0
@@ -312,7 +334,7 @@ R3
 r1
 !s85 0
 31
-R16
+R14
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/dec5e.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/dec5e.v|
 !i113 1
@@ -320,7 +342,7 @@ R5
 R6
 R7
 vdffe32
-Z17 !s110 1777106303
+R13
 !i10b 1
 !s100 cWRkfmNX<<P[UJ[V2FEl10
 IRoEMAINBM0KH@Z4@Fg4Hn3
@@ -334,7 +356,7 @@ R3
 r1
 !s85 0
 31
-Z18 !s108 1777106303.000000
+R14
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/dffe32.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/dffe32.v|
 !i113 1
@@ -342,7 +364,7 @@ R5
 R6
 R7
 vdffe32_f
-R17
+R13
 !i10b 1
 !s100 M?=K@ZncU?S;m_1Reh8Aj1
 I3R<e`9JO;;`0J_nR>P4G91
@@ -351,12 +373,12 @@ R0
 w1777048073
 8C:/Users/phong/OneDrive/Desktop/riscv/dffe32_f.v
 FC:/Users/phong/OneDrive/Desktop/riscv/dffe32_f.v
-R14
+R12
 R3
 r1
 !s85 0
 31
-R18
+R14
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/dffe32_f.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/dffe32_f.v|
 !i113 1
@@ -364,7 +386,7 @@ R5
 R6
 R7
 vgp
-R17
+R13
 !i10b 1
 !s100 F?gKz``cM;JU7P6`V]_kY0
 I_dbA6[0Y@:DDjOn8_VU]m1
@@ -378,7 +400,7 @@ R3
 r1
 !s85 0
 31
-R18
+R14
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/g.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/g.v|
 !i113 1
@@ -386,7 +408,7 @@ R5
 R6
 R7
 vmux2x32
-R17
+R13
 !i10b 1
 !s100 MIa?anoe6L>caLR_j3[YJ2
 IMEe3<@nEz9=9[4_<jLTCX3
@@ -400,7 +422,7 @@ R3
 r1
 !s85 0
 31
-R18
+R9
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/mux2x32.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/mux2x32.v|
 !i113 1
@@ -408,7 +430,7 @@ R5
 R6
 R7
 vmux3x32
-R17
+R8
 !i10b 1
 !s100 IJjfgAQogbJ=b1_82O<[`0
 Im_RAzGmb7zfH?EIHLEPYF1
@@ -422,7 +444,7 @@ R3
 r1
 !s85 0
 31
-R18
+R9
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/mux3x32.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/mux3x32.v|
 !i113 1
@@ -447,6 +469,28 @@ r1
 R9
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/mux4x32.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/mux4x32.v|
+!i113 1
+R5
+R6
+R7
+vprivilege_controller
+R10
+!i10b 1
+!s100 [5e19DVg=4[4XQZ=FC@G60
+IOfcL?B3<9CKBWC?0@F=>>2
+R2
+R0
+w1778897182
+8C:/Users/phong/OneDrive/Desktop/riscv/module privilege_controller.v
+FC:/Users/phong/OneDrive/Desktop/riscv/module privilege_controller.v
+L0 1
+R3
+r1
+!s85 0
+31
+R11
+!s107 C:/Users/phong/OneDrive/Desktop/riscv/module privilege_controller.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/module privilege_controller.v|
 !i113 1
 R5
 R6
@@ -518,7 +562,7 @@ R5
 R6
 R7
 vrv32_de_reg
-Z19 !s110 1777106301
+R8
 !i10b 1
 !s100 0B5mBR<PB6BP3978Gbi4@3
 I54mMK9?W?OldKC?lPmJ_E1
@@ -532,7 +576,7 @@ R3
 r1
 !s85 0
 31
-Z20 !s108 1777106301.000000
+Z15 !s108 1779941168.000000
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/rv32_de_reg.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/rv32_de_reg.v|
 !i113 1
@@ -540,7 +584,7 @@ R5
 R6
 R7
 vrv32_em_reg
-R19
+Z16 !s110 1779941168
 !i10b 1
 !s100 C`DnonU:ba`Gb:g92^>m:0
 IJaF<8G>lb:h5>S:Tf:mKQ1
@@ -554,7 +598,7 @@ R3
 r1
 !s85 0
 31
-R20
+R15
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/rv32_em_reg.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/rv32_em_reg.v|
 !i113 1
@@ -562,7 +606,7 @@ R5
 R6
 R7
 vrv32_extend
-R19
+R16
 !i10b 1
 !s100 KkhZhiHWX5gV2U:Vk_S@41
 IzL9:9;FQU[`[F1TjglkT31
@@ -576,7 +620,7 @@ R3
 r1
 !s85 0
 31
-R20
+R15
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/rv32_extend.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/rv32_extend.v|
 !i113 1
@@ -584,7 +628,7 @@ R5
 R6
 R7
 vrv32_fd_reg
-R19
+R16
 !i10b 1
 !s100 Lh2JdQYaK66Xic7O>AgOS1
 IM0a@OVGfBQ]DA6^ko2BzK3
@@ -598,7 +642,7 @@ R3
 r1
 !s85 0
 31
-R20
+R15
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/rv32_fd_reg.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/rv32_fd_reg.v|
 !i113 1
@@ -606,7 +650,7 @@ R5
 R6
 R7
 vrv32_hazard_unit
-Z21 !s110 1777106300
+R16
 !i10b 1
 !s100 d<E1TLA2bXm8W@=f>>FK=1
 IQSoW9NTGkLSWmdLWfMkLK2
@@ -620,7 +664,7 @@ R3
 r1
 !s85 0
 31
-Z22 !s108 1777106300.000000
+R15
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/rv32_hazard_unit.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/rv32_hazard_unit.v|
 !i113 1
@@ -628,7 +672,7 @@ R5
 R6
 R7
 vrv32_id
-R21
+R16
 !i10b 1
 !s100 KH^ZW<;GU88j:PEVZGUHX1
 I0OUc5V0A@5kZoTNf@RZ:g0
@@ -642,7 +686,7 @@ R3
 r1
 !s85 0
 31
-R22
+R15
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/rv32_id.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/rv32_id.v|
 !i113 1
@@ -650,7 +694,7 @@ R5
 R6
 R7
 vrv32_idcu
-R21
+R16
 !i10b 1
 !s100 Oa[4mb8`[Rh8M0i[59TY43
 IGHKgOOOZ=RFPB?PZ^j_>d3
@@ -664,7 +708,7 @@ R3
 r1
 !s85 0
 31
-R22
+R15
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/rv32_idcu.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/rv32_idcu.v|
 !i113 1
@@ -672,7 +716,7 @@ R5
 R6
 R7
 vrv32_ie
-R21
+R16
 !i10b 1
 !s100 8WOEB2HVA:W:c9eoc0FgC2
 ITESmdDmJnSEl7d7KIKhd^1
@@ -686,7 +730,7 @@ R3
 r1
 !s85 0
 31
-R22
+Z17 !s108 1779941167.000000
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/rv32_ie.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/rv32_ie.v|
 !i113 1
@@ -694,7 +738,7 @@ R5
 R6
 R7
 vrv32_if
-R21
+Z18 !s110 1779941167
 !i10b 1
 !s100 ET;fF?kS<F6ag@004zahX0
 IE[BZI]5aBhknXDb<7I6^52
@@ -708,7 +752,7 @@ R3
 r1
 !s85 0
 31
-R22
+R17
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/rv32_if.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/rv32_if.v|
 !i113 1
@@ -716,21 +760,21 @@ R5
 R6
 R7
 vrv32_ins_mem
-R21
+R18
 !i10b 1
-!s100 oDShgiE3]jbfmdFio;Bk_3
-I@KJz1Z^oegE[j>O1XaG?_1
+!s100 e=Q?4?AEib?;F^FGH03gj0
+I=nPOfD]7YH@2fMeRH30NW3
 R2
 R0
-w1774801845
+w1778896467
 8C:/Users/phong/OneDrive/Desktop/riscv/rv32_ins_mem.v
 FC:/Users/phong/OneDrive/Desktop/riscv/rv32_ins_mem.v
-L0 56
+L0 66
 R3
 r1
 !s85 0
 31
-Z23 !s108 1777106299.000000
+R17
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/rv32_ins_mem.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/rv32_ins_mem.v|
 !i113 1
@@ -738,7 +782,7 @@ R5
 R6
 R7
 vrv32_iwb
-Z24 !s110 1777106299
+R18
 !i10b 1
 !s100 N6PlWWn4]JE^]`E11nbD_1
 Ia<TW2=kUk0Rn?44@AOY8U1
@@ -752,7 +796,7 @@ R3
 r1
 !s85 0
 31
-R23
+R17
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/rv32_iwb.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/rv32_iwb.v|
 !i113 1
@@ -760,7 +804,7 @@ R5
 R6
 R7
 vrv32_mw_reg
-R24
+R18
 !i10b 1
 !s100 >Y5<c1>^zmZ<:_gV[0R_g0
 IUGlhlaVIS[Z:UTQk9Hl8]2
@@ -774,7 +818,7 @@ R3
 r1
 !s85 0
 31
-R23
+R17
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/rv32_mw_reg.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/rv32_mw_reg.v|
 !i113 1
@@ -782,7 +826,7 @@ R5
 R6
 R7
 vrv32_pc
-R24
+R18
 !i10b 1
 !s100 _dCCbK1F6_@:XD0?XZCXD2
 IARoI1<o_@^[ENE[J7C^dK0
@@ -796,7 +840,7 @@ R3
 r1
 !s85 0
 31
-R23
+R17
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/rv32_pc.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/rv32_pc.v|
 !i113 1
@@ -804,7 +848,7 @@ R5
 R6
 R7
 vrv32_regfile
-R24
+R18
 !i10b 1
 !s100 GhB^A`5AYg^;:fV8oVECO0
 II<KESa=mL27S^6=k7QezT3
@@ -818,7 +862,7 @@ R3
 r1
 !s85 0
 31
-R23
+R17
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/rv32_regfile.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/rv32_regfile.v|
 !i113 1
@@ -826,21 +870,21 @@ R5
 R6
 R7
 vsoc_riscv
-R24
+!s110 1779941166
 !i10b 1
-!s100 6g6co_DQ>3_;fS;LT^M5A1
-IXfE6A5jc[hW7kKYdQ8`NE2
+!s100 70cVBO3eHRGTJ>@nfINHP0
+IkPYCa:N=FBLLkAj>JLJWS1
 R2
 R0
-w1776355983
+w1779941026
 8C:/Users/phong/OneDrive/Desktop/riscv/soc_riscv.v
 FC:/Users/phong/OneDrive/Desktop/riscv/soc_riscv.v
-L0 425
+L0 650
 R3
 r1
 !s85 0
 31
-R23
+!s108 1779941166.000000
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/soc_riscv.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/soc_riscv.v|
 !i113 1
@@ -848,24 +892,23 @@ R5
 R6
 R7
 vtestbench
-R12
+!s110 1779941212
 !i10b 1
-!s100 B>MP?olRg7Eg<MG6oC8:70
-INbNiKYS=0NHlT6<iO1JMe2
+!s100 XV^j[4XdY?aVdPl6<^BVh1
+IaLG8o1Xh3R25<oX16Dmb`2
 R2
 R0
-w1777097916
+w1779940627
 8C:/Users/phong/OneDrive/Desktop/riscv/testbench.v
 FC:/Users/phong/OneDrive/Desktop/riscv/testbench.v
-L0 1057
+L0 1430
 R3
 r1
 !s85 0
 31
-R13
+!s108 1779941212.000000
 !s107 C:/Users/phong/OneDrive/Desktop/riscv/testbench.v|
-!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/phong/OneDrive/Desktop/riscv|C:/Users/phong/OneDrive/Desktop/riscv/testbench.v|
+!s90 -reportprogress|300|-work|work|C:/Users/phong/OneDrive/Desktop/riscv/testbench.v|
 !i113 1
-R5
-R6
+o-work work
 R7

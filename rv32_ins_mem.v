@@ -53,6 +53,7 @@ endmodule */
 
     assign inst = rom[addr[7:2]]; // Use 6-bit word address to read ROM
 endmodule */
+ /* 
  module rv32_ins_mem(addr,inst);
     input [31:0] addr; // ROM address
     output [31:0] inst;// ROM content = ROM[a]
@@ -60,4 +61,48 @@ endmodule */
     reg [31:0] rom [0:63]; // ROM cells: 4KB = 4 * 1024 
     
     assign inst = rom[addr[7:2]]; // Use 6-bit word address to read ROM
+endmodule
+*/
+/*
+module rv32_ins_mem (
+    input  wire [31:0] addr,
+    output wire [31:0] inst
+);
+
+    reg [31:0] rom [0:63];
+
+    assign inst = rom[addr[7:2]];
+
+endmodule
+*/
+module rv32_ins_mem (
+    input  wire        clk,
+
+    // RISC-V fetch instruction
+    input  wire [31:0] addr,
+    output wire [31:0] inst,
+
+    // Loader từ Nios II
+    input  wire        loader_we,
+    input  wire [5:0]  loader_addr,
+    input  wire [31:0] loader_wdata,
+    output wire [31:0] loader_rdata
+);
+
+    // 64 word x 32 bit = 256 byte
+    reg [31:0] imem [0:63];
+
+    // RISC-V fetch lệnh theo PC
+    assign inst = imem[addr[7:2]];
+
+    // Nios II đọc lại instruction đã nạp
+    assign loader_rdata = imem[loader_addr];
+
+    // Nios II ghi nguyên một instruction 32-bit
+    always @(posedge clk) begin
+        if (loader_we) begin
+            imem[loader_addr] <= loader_wdata;
+        end
+    end
+
 endmodule

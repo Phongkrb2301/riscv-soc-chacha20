@@ -42,6 +42,8 @@ vlog -vlog01compat -work work +incdir+C:/Users/phong/OneDrive/Desktop/riscv {C:/
 vlog -vlog01compat -work work +incdir+C:/Users/phong/OneDrive/Desktop/riscv {C:/Users/phong/OneDrive/Desktop/riscv/module apb_slave.v}
 vlog -vlog01compat -work work +incdir+C:/Users/phong/OneDrive/Desktop/riscv {C:/Users/phong/OneDrive/Desktop/riscv/chacha_qr.v}
 vlog -vlog01compat -work work +incdir+C:/Users/phong/OneDrive/Desktop/riscv {C:/Users/phong/OneDrive/Desktop/riscv/chacha_core.v}
+vlog -vlog01compat -work work +incdir+C:/Users/phong/OneDrive/Desktop/riscv {C:/Users/phong/OneDrive/Desktop/riscv/module cpu_secure_gate.v}
+vlog -vlog01compat -work work +incdir+C:/Users/phong/OneDrive/Desktop/riscv {C:/Users/phong/OneDrive/Desktop/riscv/module privilege_controller.v}
 vlog -sv -work work +incdir+C:/Users/phong/OneDrive/Desktop/riscv {C:/Users/phong/OneDrive/Desktop/riscv/axi_apb.sv}
 
 vlog -vlog01compat -work work +incdir+C:/Users/phong/OneDrive/Desktop/riscv {C:/Users/phong/OneDrive/Desktop/riscv/testbench.v}

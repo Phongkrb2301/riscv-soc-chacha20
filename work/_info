@@ -9,108 +9,92 @@ z2
 cModel Technology
 Z0 dC:/Users/phong/OneDrive/Desktop/riscv
 vadd
-Z1 DXx6 sv_std 3 std 0 22 AD7iAPLo6nTIKk<N0eo=D3
-Z2 !s110 1776355562
+Z1 !s110 1779940213
 !i10b 1
-!s100 kc>LMQd5LH9j=i;lMljaY2
-I6EmV>@We22IYC4LX_6MB93
-Z3 VDg1SIo80bB@j0V0VzS_@n1
-!s105 adder_1_v_unit
-S1
+!s100 0V=>o8N]4[C0>Z6SUd<M[0
+ISb843Dbd0T2e>^M9EmBO[2
+Z2 VDg1SIo80bB@j0V0VzS_@n1
 R0
 w1735360500
 8adder_1.v
 Fadder_1.v
 L0 1
-Z4 OV;L;10.5b;63
+Z3 OV;L;10.5b;63
 r1
 !s85 0
 31
-Z5 !s108 1776355562.000000
-Z6 !s107 adder_8.v|adder_4.v|adder_32.v|adder_2.v|adder_16.v|adder_1.v|adder32.v|
-Z7 !s90 -reportprogress|300|-sv|adder32.v|adder_1.v|adder_16.v|adder_2.v|adder_32.v|adder_4.v|adder_8.v|
+Z4 !s108 1779940213.000000
+Z5 !s107 testbench.v|soc_riscv.v|rv32_regfile.v|rv32_pc.v|rv32_mw_reg.v|rv32_iwb.v|rv32_ins_mem.v|rv32_im.v|rv32_if.v|rv32_ie.v|rv32_idcu.v|rv32_id.v|rv32_hazard_unit.v|rv32_fd_reg.v|rv32_extend.v|rv32_em_reg.v|rv32_de_reg.v|rv32_data_mem.v|rv32_cpu.v|rv32_aludec.v|rv32_alu.v|rv32_addsub.v|mux4x32.v|mux3x32.v|mux2x32.v|module privilege_controller.v|module cpu_secure_gate.v|module axi_ram_slave.v|module axi_ram_slave (.v|module apb_slave.v|key_trigger_onepulse.v|g.v|dffe32_f.v|dffe32.v|dec5e.v|cpu_to_ahb_bridge.v|cpu_axi_ram.v|cpu_axi.v|chacha_qr.v|chacha_core.v|boot_ROM.v|adder_8.v|adder_4.v|adder_32.v|adder_2.v|adder_16.v|adder_1.v|adder32.v|
+Z6 !s90 -reportprogress|300|adder32.v|adder_1.v|adder_16.v|adder_2.v|adder_32.v|adder_4.v|adder_8.v|boot_ROM.v|chacha_core.v|chacha_qr.v|cpu_axi.v|cpu_axi_ram.v|cpu_to_ahb_bridge.v|dec5e.v|dffe32.v|dffe32_f.v|g.v|key_trigger_onepulse.v|module apb_slave.v|module axi_ram_slave (.v|module axi_ram_slave.v|module cpu_secure_gate.v|module privilege_controller.v|mux2x32.v|mux3x32.v|mux4x32.v|rv32_addsub.v|rv32_alu.v|rv32_aludec.v|rv32_cpu.v|rv32_data_mem.v|rv32_de_reg.v|rv32_em_reg.v|rv32_extend.v|rv32_fd_reg.v|rv32_hazard_unit.v|rv32_id.v|rv32_idcu.v|rv32_ie.v|rv32_if.v|rv32_im.v|rv32_ins_mem.v|rv32_iwb.v|rv32_mw_reg.v|rv32_pc.v|rv32_regfile.v|soc_riscv.v|testbench.v|
 !i113 1
-o-sv
-Z8 tCvgOpt 0
+Z7 tCvgOpt 0
 vaddsub32
 R1
-Z9 !s110 1776355563
 !i10b 1
-!s100 dk`JH]1S]A?OdO09ZT1Td2
-IV57c3z>@;D`=kAgS[Ul0f3
-R3
-!s105 rv32_addsub_v_unit
-S1
+!s100 oOLiY1F@oS@hd8NNEAD=g0
+IX@iVnR8TjX2SBafiR:=aj0
+R2
 R0
 w1736259144
 8rv32_addsub.v
 Frv32_addsub.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
+R4
 R5
-Z10 !s107 rv32_regfile.v|rv32_pc.v|rv32_mw_reg.v|rv32_iwb.v|rv32_ins_mem.v|rv32_im.v|rv32_if.v|rv32_ie.v|rv32_idcu.v|rv32_id.v|rv32_hazard_unit.v|rv32_fd_reg.v|rv32_extend.v|rv32_em_reg.v|rv32_de_reg.v|rv32_data_mem.v|rv32_cpu.v|rv32_aludec.v|rv32_alu.v|rv32_addsub.v|
-Z11 !s90 -reportprogress|300|-sv|rv32_addsub.v|rv32_alu.v|rv32_aludec.v|rv32_cpu.v|rv32_data_mem.v|rv32_de_reg.v|rv32_em_reg.v|rv32_extend.v|rv32_fd_reg.v|rv32_hazard_unit.v|rv32_id.v|rv32_idcu.v|rv32_ie.v|rv32_if.v|rv32_im.v|rv32_ins_mem.v|rv32_iwb.v|rv32_mw_reg.v|rv32_pc.v|rv32_regfile.v|
+R6
 !i113 1
-o-sv
-R8
+R7
 vapb_slave
 R1
-Z12 !s110 1776355566
 !i10b 1
-!s100 _Q5^FBYnU8NGmjLd4mTVU1
-IZciFj5^ChlmA>9PEm^gdh3
-R3
-!s105 module20apb_slave_v_unit
-S1
+!s100 n7=2i@WGf]T[5hSi?Qgk91
+IKN:>Q@ENMijOAX1L?L9Tf1
+R2
 R0
 w1776326257
 8module apb_slave.v
 Fmodule apb_slave.v
 L0 236
-R4
+R3
 r1
 !s85 0
 31
-Z13 !s108 1776355566.000000
-!s107 module apb_slave.v|
-!s90 -reportprogress|300|-sv|module apb_slave.v|
+R4
+R5
+R6
 !i113 1
-o-sv
-R8
+R7
 vaxi_ram_slave
 R1
-R12
 !i10b 1
-!s100 ePHz=LoV=;_]dQ5DHFB^12
-Il8jKD47mbSUmZTScg^KUC1
-R3
-!s105 module20axi_ram_slave_v_unit
-S1
+!s100 dRTJ<<R6@hmO7SfWez1oV1
+I:IBm7m23dO:PV7d3T=F8=2
+R2
 R0
 w1775445108
 8module axi_ram_slave.v
 Fmodule axi_ram_slave.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
-R13
-!s107 module axi_ram_slave.v|
-!s90 -reportprogress|300|-sv|module axi_ram_slave.v|
+R4
+R5
+R6
 !i113 1
-o-sv
-R8
+R7
 vboot_ROM
-R1
-Z14 !s110 1776355565
+Z8 DXx6 sv_std 3 std 0 22 AD7iAPLo6nTIKk<N0eo=D3
+!s110 1776355565
 !i10b 1
 !s100 >0LhhE:naznLR@MF?Gd[[3
 IP2XMnB[cZb;K1QX[HZfC`0
-R3
+R2
 !s105 boot_ROM_v_unit
 S1
 R0
@@ -118,24 +102,24 @@ w1774801247
 8boot_ROM.v
 Fboot_ROM.v
 L0 7
-R4
+R3
 r1
 !s85 0
 31
-Z15 !s108 1776355565.000000
+!s108 1776355565.000000
 !s107 boot_ROM.v|
 !s90 -reportprogress|300|-sv|boot_ROM.v|
 !i113 1
 o-sv
-R8
+R7
 nboot_@r@o@m
 vbridge32
-R1
-R2
+R8
+!s110 1776355562
 !i10b 1
 !s100 4fAoX;nUi0Z:2<Y=e20O>2
 IX`B>_5II=gokQ4N_hPRcB2
-R3
+R2
 !s105 axi_apb_sv_unit
 S1
 R0
@@ -143,925 +127,853 @@ w1775714365
 8axi_apb.sv
 Faxi_apb.sv
 L0 1279
-R4
+R3
 r1
 !s85 0
 31
-R5
+!s108 1776355562.000000
 !s107 axi_apb.sv|
 !s90 -reportprogress|300|-sv|axi_apb.sv|
 !i113 1
 o-sv
-R8
+R7
 vchacha_core
 R1
-R12
 !i10b 1
-!s100 ^DVUMO`KN^j1TkQSJPA953
-IUm8[`OiMST9EglOTVMknk2
-R3
-!s105 chacha_core_v_unit
-S1
+!s100 RHLaPdYY_>FXVKE56mjHe1
+I2^2:emVe<29j]a]MUTb>N2
+R2
 R0
 w1776325736
 8chacha_core.v
 Fchacha_core.v
 L0 41
-R4
+R3
 r1
 !s85 0
 31
-R13
-!s107 chacha_core.v|
-!s90 -reportprogress|300|-sv|chacha_core.v|
+R4
+R5
+R6
 !i113 1
-o-sv
-R8
+R7
 vchacha_qr
 R1
-R14
 !i10b 1
-!s100 fd1OTIDN8SK;A7ZhlkHKY0
-IkSj831jdNFJ]A`f816^DL0
-R3
-!s105 chacha_qr_v_unit
-S1
+!s100 YPL:d`YQR:HBHfUC<DB3M1
+IcP@QCne>Y2F0inh>gPoF]3
+R2
 R0
 w1776325708
 8chacha_qr.v
 Fchacha_qr.v
-L0 43
-R4
+Z9 L0 43
+R3
 r1
 !s85 0
 31
-R15
-!s107 chacha_qr.v|
-!s90 -reportprogress|300|-sv|chacha_qr.v|
+R4
+R5
+R6
 !i113 1
-o-sv
-R8
+R7
 vcla32
 R1
-R2
 !i10b 1
-!s100 ]^T963]ezV5=RL47DfG9G3
-I:e@JH[EH`Meo8SBHRDD[j0
-R3
-!s105 adder32_v_unit
-S1
+!s100 n:dLeCNzAEOGB4LV49W:m3
+IBYhKWWh8^4eIOa<@@U`290
+R2
 R0
 w1735366464
 8adder32.v
 Fadder32.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
+R4
 R5
 R6
-R7
 !i113 1
-o-sv
-R8
+R7
 vcla_16
 R1
-R2
 !i10b 1
-!s100 H>zQPXDfAaM^d`BgiimNS2
-I6lMmT3IcCXaZD0ZNJPSG33
-R3
-!s105 adder_16_v_unit
-S1
+!s100 2M5DEXH^2DLzTgfL]8VP81
+ILNb]Bn5J863cQQ[cfbc[E1
+R2
 R0
 w1735365960
 8adder_16.v
 Fadder_16.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
+R4
 R5
 R6
-R7
 !i113 1
-o-sv
-R8
+R7
 vcla_2
 R1
-R2
 !i10b 1
-!s100 ]RWVaaHHk9D2mh`gCFOcR0
-I59:SMQocCESe?a;kK4hYb0
-R3
-!s105 adder_2_v_unit
-S1
+!s100 OITN:S3e2[kmI4:B3KloV1
+IC:g_`j_c]dUB^kDDP:V8h1
+R2
 R0
 w1735359998
 8adder_2.v
 Fadder_2.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
+R4
 R5
 R6
-R7
 !i113 1
-o-sv
-R8
+R7
 vcla_32
 R1
-R2
 !i10b 1
-!s100 ^=YjX8K^T8E>BHB=:5U7E0
-Im0RgQ764PV>z;P5<2Z95f0
-R3
-!s105 adder_32_v_unit
-S1
+!s100 RekoB@c1OO9Mhf7Ci829b3
+I_TKzTR5JOI2Q:]OaTCnZD3
+R2
 R0
 w1735366034
 8adder_32.v
 Fadder_32.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
+R4
 R5
 R6
-R7
 !i113 1
-o-sv
-R8
+R7
 vcla_4
 R1
-R2
 !i10b 1
-!s100 hj3QzJ04:`J_f2k@NfcaB2
-IUL<9]@PMUTO0?cB=4:M`B1
-R3
-!s105 adder_4_v_unit
-S1
+!s100 RP54Ok037LTBJBGcDo<0Q1
+I=k8`GgAgFI<QOd9HSo]0g1
+R2
 R0
 w1735360200
 8adder_4.v
 Fadder_4.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
+R4
 R5
 R6
-R7
 !i113 1
-o-sv
-R8
+R7
 vcla_8
 R1
-R2
 !i10b 1
-!s100 4NDUC;K`[d>lYR6F1NQ5W1
-IFzdk^`MG]:C91PC>Y;2V_2
-R3
-!s105 adder_8_v_unit
-S1
+!s100 ?9ZfEf_;h5od>6b]lf;To0
+IDW0kkm?F];NI;_P0fkF]b3
+R2
 R0
 w1735361408
 8adder_8.v
 Fadder_8.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
+R4
 R5
 R6
-R7
 !i113 1
-o-sv
-R8
+R7
 vcpu_axi_ram
 R1
-Z16 !s110 1776355564
 !i10b 1
-!s100 7S97=E]o9N7zFN0V2n96g3
-IjOm=EB]Q@1gRN=@QFZKCi2
-R3
-!s105 cpu_axi_ram_v_unit
-S1
+!s100 9T;A?=m<5?9iAYBXTlSA:3
+ID@d>J`<??HEB`Mo^1AK@Y3
+R2
 R0
 w1740810554
 8cpu_axi_ram.v
 Fcpu_axi_ram.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
-Z17 !s108 1776355563.000000
-!s107 cpu_axi_ram.v|
-!s90 -reportprogress|300|-sv|cpu_axi_ram.v|
+R4
+R5
+R6
 !i113 1
-o-sv
-R8
+R7
+vcpu_secure_gate
+R1
+!i10b 1
+!s100 5Rb2RNKU95?>UbkB<;KO60
+IgWa=5IWfmCjRI[Ih1ZZVg3
+R2
+R0
+w1779937211
+8module cpu_secure_gate.v
+Fmodule cpu_secure_gate.v
+L0 1
+R3
+r1
+!s85 0
+31
+R4
+R5
+R6
+!i113 1
+R7
+vcpu_to_ahb_bridge
+R1
+!i10b 1
+!s100 F`fJY<YJJUbWCLEnFh_Em0
+I3f5RM;UE@0_lXmk=AoMEF1
+R2
+R0
+w1775324891
+8cpu_to_ahb_bridge.v
+Fcpu_to_ahb_bridge.v
+L0 1
+R3
+r1
+!s85 0
+31
+R4
+R5
+R6
+!i113 1
+R7
 vcpu_to_axi_bridge
 R1
-R9
 !i10b 1
-!s100 gJP<Hj7;0N3b0nhadF<ad1
-II52cVEzjJGihb`_e8NM3>1
-R3
-!s105 cpu_axi_v_unit
-S1
+!s100 I2Z_Y2W;@JB5[OmX^URDX1
+Ig^WBJ^617EkFNSR;<egKE2
+R2
 R0
 w1775447497
 8cpu_axi.v
 Fcpu_axi.v
 L0 648
-R4
+R3
 r1
 !s85 0
 31
-R17
-!s107 cpu_axi.v|
-!s90 -reportprogress|300|-sv|cpu_axi.v|
+R4
+R5
+R6
 !i113 1
-o-sv
-R8
+R7
 vdec5e
 R1
-R16
 !i10b 1
-!s100 oM^6Y:Y3JDDb@?OMXE37b0
-I^RF4J3a1TGj=XGQejMY[j2
-R3
-!s105 dec5e_v_unit
-S1
+!s100 l=H2RoA>:k73:=[DOYO730
+I]hFYXm4<^iYOnHZzLdJ7G0
+R2
 R0
 w1735630494
 8dec5e.v
 Fdec5e.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
-Z18 !s108 1776355564.000000
-!s107 dec5e.v|
-!s90 -reportprogress|300|-sv|dec5e.v|
+R4
+R5
+R6
 !i113 1
-o-sv
-R8
+R7
 vdffe32
 R1
-R16
 !i10b 1
-!s100 @<dm62jM?c7?YY?4c_l8=2
-I=AXZ?Pdnhe<5^10868NP53
-R3
-!s105 dffe32_v_unit
-S1
+!s100 cWRkfmNX<<P[UJ[V2FEl10
+I544Hc9;8l9WJ7>k?AQHkI1
+R2
 R0
 w1735524020
 8dffe32.v
 Fdffe32.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
-R18
-Z19 !s107 dffe32_f.v|dffe32.v|
-Z20 !s90 -reportprogress|300|-sv|dffe32.v|dffe32_f.v|
+R4
+R5
+R6
 !i113 1
-o-sv
-R8
+R7
 vdffe32_f
 R1
-R16
 !i10b 1
-!s100 0eUYj4=0>W]8Qh_Ck;`h93
-Ii[0AP`@nUHPlN[THjK21S0
-R3
-!s105 dffe32_f_v_unit
-S1
+!s100 M?=K@ZncU?S;m_1Reh8Aj1
+IFijPlMei=`T^675SY<>IZ0
+R2
 R0
-w1774680028
+w1777048073
 8dffe32_f.v
 Fdffe32_f.v
-L0 25
-R4
+R9
+R3
 r1
 !s85 0
 31
-R18
-R19
-R20
+R4
+R5
+R6
 !i113 1
-o-sv
-R8
+R7
 vgp
 R1
-R14
 !i10b 1
-!s100 WW^ZN8S00;geC3hg6<E<20
-IHCBd]zAG5N`W2gk_4laXD2
-R3
-!s105 g_v_unit
-S1
+!s100 F?gKz``cM;JU7P6`V]_kY0
+Ij8>>2jWa=2EH9RC2X:NOB3
+R2
 R0
 w1735359728
 8g.v
 Fg.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
-R15
-!s107 g.v|
-!s90 -reportprogress|300|-sv|g.v|
+R4
+R5
+R6
 !i113 1
-o-sv
-R8
+R7
+vkey_trigger_onepulse
+R1
+!i10b 1
+!s100 @aBU8`n]Wb1Rh[NlGk6DR1
+IA?`aHX3KG]D;doE2D<o7M2
+R2
+R0
+w1779437027
+8key_trigger_onepulse.v
+Fkey_trigger_onepulse.v
+L0 1
+R3
+r1
+!s85 0
+31
+R4
+R5
+R6
+!i113 1
+R7
 vmux2x32
 R1
-R16
 !i10b 1
-!s100 O`5dE14OdVlNT4:Cd<N;90
-I@c[733>@ad;[dTK9IPL]10
-R3
-!s105 mux2x32_v_unit
-S1
+!s100 MIa?anoe6L>caLR_j3[YJ2
+IM2kYRk1G`ML]alR<DH[291
+R2
 R0
 w1735630896
 8mux2x32.v
 Fmux2x32.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
-R18
-Z21 !s107 mux4x32.v|mux3x32.v|mux2x32.v|
-Z22 !s90 -reportprogress|300|-sv|mux2x32.v|mux3x32.v|mux4x32.v|
+R4
+R5
+R6
 !i113 1
-o-sv
-R8
+R7
 vmux3x32
 R1
-R16
 !i10b 1
-!s100 ;OUYZId3Xd?M;ecMOL:8d3
-IOVhTz:i9R?3ULlU?Mi3o43
-R3
-!s105 mux3x32_v_unit
-S1
+!s100 IJjfgAQogbJ=b1_82O<[`0
+IofIF6AQR4Va?HQAdB5gND2
+R2
 R0
 w1735870912
 8mux3x32.v
 Fmux3x32.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
-R18
-R21
-R22
+R4
+R5
+R6
 !i113 1
-o-sv
-R8
+R7
 vmux4x32
 R1
-R16
 !i10b 1
-!s100 49A`XPfTP8cF[<Lz3MjY^3
-I<jhakoe?08Y8<eOVgc:NV0
-R3
-!s105 mux4x32_v_unit
-S1
+!s100 XFe91Y:zYRjDg294geHJa1
+IC7CENJ6TPCYS1oYAPM8B]0
+R2
 R0
 w1736829856
 8mux4x32.v
 Fmux4x32.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
-R18
-R21
-R22
+R4
+R5
+R6
 !i113 1
-o-sv
-R8
+R7
+vprivilege_controller
+R1
+!i10b 1
+!s100 [5e19DVg=4[4XQZ=FC@G60
+I7ze[e2N8lbeM=e3S_Z@4b0
+R2
+R0
+w1778897182
+8module privilege_controller.v
+Fmodule privilege_controller.v
+L0 1
+R3
+r1
+!s85 0
+31
+R4
+R5
+R6
+!i113 1
+R7
 vrv32_alu
 R1
-R9
 !i10b 1
-!s100 UcLLdeIaG2KzZ2jT:>`4J0
-IGIoz=]ocD8Bg>Ri[E151:1
-R3
-!s105 rv32_alu_v_unit
-S1
+!s100 IV;_Io0L_1leg0J@L6j^_0
+IhJCmGTmj7zZ;I>kUenzI?0
+R2
 R0
 w1736825210
 8rv32_alu.v
 Frv32_alu.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
+R4
 R5
-R10
-R11
+R6
 !i113 1
-o-sv
-R8
+R7
 vrv32_aludec
 R1
-R9
 !i10b 1
-!s100 j`IHk6c5nT_zUM?3zVTZn3
-I4C6ke3JWD@zC>jTl05FiH2
-R3
-!s105 rv32_aludec_v_unit
-S1
+!s100 ?m9K=XI`iJ02@Z``5z4b41
+I<Mm;NRZHR2z^=6]3;lz2i1
+R2
 R0
 w1736300684
 8rv32_aludec.v
 Frv32_aludec.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
+R4
 R5
-R10
-R11
+R6
 !i113 1
-o-sv
-R8
+R7
 vrv32_cpu
 R1
-R9
 !i10b 1
-!s100 @LF[T^bQbz=3NJ6^2KSnj2
-IQ[WBKIgEBb>GBbNf2l`PE2
-R3
-!s105 rv32_cpu_v_unit
-S1
+!s100 =DB1m=:5gWRXSlMQ4<kKk2
+IE8RbJP?=SP[;G0mATBTWg3
+R2
 R0
 w1775398543
 8rv32_cpu.v
 Frv32_cpu.v
 L0 100
-R4
+R3
 r1
 !s85 0
 31
+R4
 R5
-R10
-R11
+R6
 !i113 1
-o-sv
-R8
+R7
 vrv32_data_mem
 R1
-R9
 !i10b 1
-!s100 8ioT>A2J0V5Na=Bc1=WVG2
-IZh7H__XjCO^K2hTn=;M^m3
-R3
-!s105 rv32_data_mem_v_unit
-S1
+!s100 GM5JKN31P_;lTGbiBn8TQ0
+I11m^B`i]T0CMHRLl?4;Q61
+R2
 R0
 w1740811218
 8rv32_data_mem.v
 Frv32_data_mem.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
+R4
 R5
-R10
-R11
+R6
 !i113 1
-o-sv
-R8
+R7
 vrv32_de_reg
 R1
-R9
 !i10b 1
-!s100 @cZ_c^0hXd4FEdjnZ_UGh1
-IghF^R[J_WgCeS57SiV2bH2
-R3
-!s105 rv32_de_reg_v_unit
-S1
+!s100 0B5mBR<PB6BP3978Gbi4@3
+IR^kN<REK@<LJk2<]4lj;D3
+R2
 R0
 w1775397509
 8rv32_de_reg.v
 Frv32_de_reg.v
 L0 86
-R4
+R3
 r1
 !s85 0
 31
+R4
 R5
-R10
-R11
+R6
 !i113 1
-o-sv
-R8
+R7
 vrv32_em_reg
 R1
-R9
 !i10b 1
-!s100 iCOLWg8nN_X>mI8cJ3Ujk1
-IXn0UIETV_G>N@nm_bab_90
-R3
-!s105 rv32_em_reg_v_unit
-S1
+!s100 C`DnonU:ba`Gb:g92^>m:0
+IOFmIBD[bP??2ohXV_OJR`0
+R2
 R0
 w1775397779
 8rv32_em_reg.v
 Frv32_em_reg.v
 L0 44
-R4
+R3
 r1
 !s85 0
 31
+R4
 R5
-R10
-R11
+R6
 !i113 1
-o-sv
-R8
+R7
 vrv32_extend
 R1
-R9
 !i10b 1
-!s100 dz:o2J4i81MllHjkCEjOR3
-ID0K4zYVWEG[4WYZgT5NED3
-R3
-!s105 rv32_extend_v_unit
-S1
+!s100 KkhZhiHWX5gV2U:Vk_S@41
+I3N<]>n]G9fSW;]n9T1oR53
+R2
 R0
 w1736825538
 8rv32_extend.v
 Frv32_extend.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
+R4
 R5
-R10
-R11
+R6
 !i113 1
-o-sv
-R8
+R7
 vrv32_fd_reg
 R1
-R9
 !i10b 1
-!s100 ba9DeOcZJB^D6]3NJUk890
-I;JV2M1_;4`S5GAfMCmBH53
-R3
-!s105 rv32_fd_reg_v_unit
-S1
+!s100 Lh2JdQYaK66Xic7O>AgOS1
+I?kK?DJ0NjAQJkY:B32D>f0
+R2
 R0
 w1736779010
 8rv32_fd_reg.v
 Frv32_fd_reg.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
+R4
 R5
-R10
-R11
+R6
 !i113 1
-o-sv
-R8
+R7
 vrv32_hazard_unit
 R1
-R9
 !i10b 1
-!s100 k5X^<HfH`e2K0:9`>NRcA1
-Iz_4knokh:7JCSd;F?BICd3
-R3
-!s105 rv32_hazard_unit_v_unit
-S1
+!s100 d<E1TLA2bXm8W@=f>>FK=1
+I3;lk[g]cd8j4S6lAQ:0713
+R2
 R0
 w1736327848
 8rv32_hazard_unit.v
 Frv32_hazard_unit.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
+R4
 R5
-R10
-R11
+R6
 !i113 1
-o-sv
-R8
+R7
 vrv32_id
 R1
-R9
 !i10b 1
-!s100 E84a`:EoZ?eMXTg@0DHmb1
-IF[6G0[X_mXBW7;L[X_o<`0
-R3
-!s105 rv32_id_v_unit
-S1
+!s100 KH^ZW<;GU88j:PEVZGUHX1
+I5<96Waj;5KT0M6@JWNgc=1
+R2
 R0
 w1736300042
 8rv32_id.v
 Frv32_id.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
+R4
 R5
-R10
-R11
+R6
 !i113 1
-o-sv
-R8
+R7
 vrv32_idcu
 R1
-R9
 !i10b 1
-!s100 TlLMUTz[>EJ6T3ni8BH9l3
-IYYV@N;YZXe_?O8Qm]N<k71
-R3
-!s105 rv32_idcu_v_unit
-S1
+!s100 Oa[4mb8`[Rh8M0i[59TY43
+In7>7UMn:z3YTzXCloG<lU0
+R2
 R0
 w1775656742
 8rv32_idcu.v
 Frv32_idcu.v
 L0 90
-R4
+R3
 r1
 !s85 0
 31
+R4
 R5
-R10
-R11
+R6
 !i113 1
-o-sv
-R8
+R7
 vrv32_ie
 R1
-R9
 !i10b 1
-!s100 ;AF^R5=gY0Z]e7BTmeUed1
-IJ5<AVklP?0QI0J`iSGCV=3
-R3
-!s105 rv32_ie_v_unit
-S1
+!s100 8WOEB2HVA:W:c9eoc0FgC2
+IVa8I@2UWHW^=Qn6?U^S:Y3
+R2
 R0
 w1736750376
 8rv32_ie.v
 Frv32_ie.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
+R4
 R5
-R10
-R11
+R6
 !i113 1
-o-sv
-R8
+R7
 vrv32_if
 R1
-R9
 !i10b 1
-!s100 z>C1CJkjBN1UJzDAfh@D70
-Imi14INgOKS`I_K6^I=kiU1
-R3
-!s105 rv32_if_v_unit
-S1
+!s100 ET;fF?kS<F6ag@004zahX0
+I4@SKE3YSYzUOI_HLKhAD<1
+R2
 R0
 w1774801893
 8rv32_if.v
 Frv32_if.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
+R4
 R5
-R10
-R11
+R6
 !i113 1
-o-sv
-R8
+R7
 vrv32_im
 R1
-R9
 !i10b 1
-!s100 Qa`g3:PVUJ`_C<jTX_Z[X3
-Idf9R@Uhg0RemN6WNAZeAj2
-R3
-!s105 rv32_im_v_unit
-S1
+!s100 ?307:PYkLgbWT38D0nMfn1
+I1QaHOmHlFZjBGz^]nUWQ`0
+R2
 R0
 w1736263170
 8rv32_im.v
 Frv32_im.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
+R4
 R5
-R10
-R11
+R6
 !i113 1
-o-sv
-R8
+R7
 vrv32_ins_mem
 R1
-R9
 !i10b 1
-!s100 H[6`ElgKdzgAhOY?a0UCa1
-IW=o;iBnkP5B?hQ_cNFg3:0
-R3
-!s105 rv32_ins_mem_v_unit
-S1
+!s100 e=Q?4?AEib?;F^FGH03gj0
+ImhMK4][llh``Q::UoC2kP2
+R2
 R0
-w1774801845
+w1778896467
 8rv32_ins_mem.v
 Frv32_ins_mem.v
-L0 56
-R4
+L0 66
+R3
 r1
 !s85 0
 31
+R4
 R5
-R10
-R11
+R6
 !i113 1
-o-sv
-R8
+R7
 vrv32_iwb
 R1
-R9
 !i10b 1
-!s100 R@beEa2AF?kkB:69H[F4T1
-IJ1RjF@S5>U^=b4lk[zo7b0
-R3
-!s105 rv32_iwb_v_unit
-S1
+!s100 N6PlWWn4]JE^]`E11nbD_1
+Ig]ZhcP[cf=:n]nh:0G`OS3
+R2
 R0
 w1736829838
 8rv32_iwb.v
 Frv32_iwb.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
+R4
 R5
-R10
-R11
+R6
 !i113 1
-o-sv
-R8
+R7
 vrv32_mw_reg
 R1
-R9
 !i10b 1
-!s100 Ui4NALj22?ISZ7kDIf8oR1
-IJ@HV7^Te]Bf124L6]T_6a3
-R3
-!s105 rv32_mw_reg_v_unit
-S1
+!s100 >Y5<c1>^zmZ<:_gV[0R_g0
+I2Qabokl5QGPCBIabV=3=b2
+R2
 R0
 w1775398529
 8rv32_mw_reg.v
 Frv32_mw_reg.v
 L0 39
-R4
+R3
 r1
 !s85 0
 31
+R4
 R5
-R10
-R11
+R6
 !i113 1
-o-sv
-R8
+R7
 vrv32_pc
 R1
-R9
 !i10b 1
-!s100 KoNgk;z91[0FYN>`g@k?V2
-Ia0o7_1STVoMDIl1Cg7MFW1
-R3
-!s105 rv32_pc_v_unit
-S1
+!s100 _dCCbK1F6_@:XD0?XZCXD2
+IVkjzSdK7GnLIW`86dFN0z1
+R2
 R0
 w1736564574
 8rv32_pc.v
 Frv32_pc.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
+R4
 R5
-R10
-R11
+R6
 !i113 1
-o-sv
-R8
+R7
 vrv32_regfile
 R1
-R9
 !i10b 1
-!s100 6bcV<ECAdJhm@I?G8LWf60
-ISg_29`fC4GjTFeN^kHMMO0
-R3
-!s105 rv32_regfile_v_unit
-S1
+!s100 GhB^A`5AYg^;:fV8oVECO0
+IMioJTR[mV5dJXPJM1filc1
+R2
 R0
 w1736262462
 8rv32_regfile.v
 Frv32_regfile.v
 L0 1
-R4
+R3
 r1
 !s85 0
 31
+R4
 R5
-R10
-R11
+R6
 !i113 1
-o-sv
-R8
+R7
 vsoc_riscv
 R1
-!s110 1776354998
 !i10b 1
-!s100 mIZX7<ZPdf;]bLc9Wd;c_3
-IZd_bFn>`V=Y;;]d;2_h5;3
-R3
-!s105 soc_riscv_v_unit
-S1
+!s100 @X]moDHz0A70QeiCXT_il1
+In;G5llb<EH8k@b=kVPUJl2
+R2
 R0
-w1776325944
+w1779937504
 8soc_riscv.v
 Fsoc_riscv.v
-L0 425
-R4
+L0 650
+R3
 r1
 !s85 0
 31
-!s108 1776354998.000000
-!s107 soc_riscv.v|
-!s90 -reportprogress|300|-sv|soc_riscv.v|
+R4
+R5
+R6
 !i113 1
-o-sv
-R8
+R7
 vtestbench
 R1
-!s110 1776355567
 !i10b 1
-!s100 Sl;1_7WKbHOCdWAoB_:g]2
-IiHhkl9z9g1LbbQIY?zd;e3
-R3
-!s105 testbench_v_unit
-S1
+!s100 XV^j[4XdY?aVdPl6<^BVh1
+ImS]RZ6D>4eXeV@liHD^hF3
+R2
 R0
-w1776354279
+w1779940146
 8testbench.v
 Ftestbench.v
-L0 1057
-R4
+L0 1430
+R3
 r1
 !s85 0
 31
-!s108 1776355567.000000
-!s107 testbench.v|
-!s90 -reportprogress|300|-sv|testbench.v|
+R4
+R5
+R6
 !i113 1
-o-sv
-R8
+R7
